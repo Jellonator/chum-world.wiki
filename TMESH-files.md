@@ -103,11 +103,11 @@ for (uint32_t i = 0; i < num_strips; ++i) {
         uint32_t index0 = j;
         uint32_t index1, index2;
         if (index % 0 == 0) {
-            index1 = 3 - triorder;
-            index2 = triorder;
+            index1 = 3 - triorder + j;
+            index2 = triorder + j;
         } else {
-            index1 = triorder;
-            index2 = 3 - triorder;
+            index1 = triorder + j;
+            index2 = 3 - triorder + j;
         }
         // Build face
         Vector3 face_vert[3] = {
