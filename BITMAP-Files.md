@@ -6,7 +6,7 @@ The names of the files in the archives are based on their original file name, an
 
 ## Header
 
-The header has the following format:
+The bitmap image starts with an 18 byte header. The header has the following format:
 
 ```C
 struct BitmapHeader {
@@ -29,7 +29,7 @@ struct Bitmap {
 }
 ```
 
-The bitmap image starts with an 18 byte header. Each byte is an index into the color palette for that specific pixel.
+Each byte in the bitmap's data is an index into the color palette for that specific pixel. The exact order of these pixels within the image is detailed later, under the "Pixel Layout" section.
 
 The palette is a list of 256 RGB656 colors. Each entry in the palette is 16 bits. The first 5 bits represent the red channel, then the next 6 bits represent the green channel, and the final 5 bits represent the blue channel (so the entire color is RRRRRGGGGGGBBBBB).
 
