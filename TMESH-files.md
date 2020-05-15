@@ -37,8 +37,8 @@ struct ElementData {
 ```C
 struct TMesh {
     char unknown1[96]; // Header unknown
-    uint16_t unknown2; // unknown value
-    uint16_t padding_mult; // Used to calculate padding
+    uint16_t unknown2; // unknown value (always 6)
+    uint16_t padding_mult; // Used to calculate padding (always either 0 or 4)
     uint32_t num_vertices; // Number of vertices
     Vector3 vertices[num_vertices]; // Vertex data
     uint32_t num_texcoords; // Number of texture coordinates
