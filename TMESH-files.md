@@ -51,7 +51,17 @@ struct TMesh {
     char unknown2[num_strips * padding_mult]; // Currently unknown, assumed to be padding. Could possibly be strip data.
     uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips)
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
-    char unknown[...]; // The rest of the data is unknown, but is assumed to deal with rigging.
+    uint32_t num_materials; // The number of materials that this mesh refers to
+    uint32_t materials; // Material IDs; referred to by CRC32 hash of filename
+    uint32_t unk_footer1_num;
+    char unk_footer1_data[16][unk_footer1_num]; // Unknown data; each element is 16 bytes
+    uint32_t unk_footer2_num;
+    char unk_footer2_data[80][unk_footer2_num]; // Unknown data; each element is 80 bytes
+    uint32_t unk_footer3_num;
+    char unk_footer3_data[36][unk_footer3_num]; // Unknown data; each element is 36 bytes
+    uint32_t unk_footer4_num; // Always 0 (until proven otherwise)
+    uint32_t strip_order_num;
+    uint32_t strip_order[strip_order_num]; // Order of triangle strips; unsure of purpose
 }
 ```
 
@@ -67,7 +77,7 @@ If `tri_order` is `1`, then the triangles would be drawn in the order `[(0, 3, 1
 struct Strip {
     uint32_t num_elements; // The number of vertices in this strip
     uint16_t vertex_id[num_elements]; // List of vertex IDs
-    uint32_t unknown; // Unknown
+    uint32_t unknown; // Unknown, probably deals with material index
     uint32_t tri_order; // The order that the triangles will be built in (1 or 2)
 };
 ```
