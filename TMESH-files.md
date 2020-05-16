@@ -52,7 +52,7 @@ struct TMesh {
     uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips)
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
     uint32_t num_materials; // The number of materials that this mesh refers to
-    uint32_t materials; // Material IDs; referred to by CRC32 hash of filename
+    uint32_t materials[num_materials]; // Material IDs; referred to by CRC32 hash of filename
     uint32_t unk_footer1_num;
     char unk_footer1_data[16][unk_footer1_num]; // Unknown data; each element is 16 bytes
     uint32_t unk_footer2_num;
