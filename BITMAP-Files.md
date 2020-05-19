@@ -44,6 +44,8 @@ If the texture has format `1` or `2`, then the texture uses a palette. The color
 | 2 | RGB565 (2 bytes per color) |
 | 3 | RGBA8888 (4 bytes per color) |
 
+Note that palette format 3 is not well understood since only one texture with that palette format has been found so far.
+
 ### Bitmap 1 format
 
 ```C
