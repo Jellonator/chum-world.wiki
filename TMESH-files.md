@@ -139,3 +139,7 @@ for (uint32_t i = 0; i < num_strips; ++i) {
     }
 }
 ```
+
+## Notes on PS2 build
+
+The PS2 version of the game does not store texture coordinate or normal data in the TMESH files. I assume they are stored in the TSKIN files.
