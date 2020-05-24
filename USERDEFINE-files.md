@@ -5,6 +5,7 @@ These are small little files that are associated with NODE files. They have the 
 ## Common values
 
 | value | purpose |
+|-------|---------|
 | 1 | A common flag used to mark certain nodes; purpose is unknown. |
 | FortuneTeller | Used to mark a node as a fortune teller; only used once by Jimmy Neutron |
 | FuelCan | used to mark a node as a fuel can; only used once by Jimmy Neutron |
