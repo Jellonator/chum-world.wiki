@@ -6,12 +6,35 @@ This is mostly just a documentation of all of the known structures and their con
 
 Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/chum-world/wiki/TotemTech-Archive
 
-## Resource pages
+## Pages for individual file formats
 
+* ANIMATION
 * [BITMAP](https://github.com/Jellonator/chum-world/wiki/BITMAP-Files)
+* CAMERA
+* CAMERAZONE
+* COLLISIONVOL
+* GAMEOBJ
+* HFOG
+* LIGHT
+* LOD
+* MATERIAL
+* MATERIALANIM
+* MATERIALOBJ
 * [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files)
+* NODE
+* OCCLUDER
+* OMNI
+* PARTICLES
+* ROTSHAPE
+* RTC
+* SKIN
 * [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files)
+* SPLINE
+* SURFACE
 * [TXT](https://github.com/Jellonator/chum-world/wiki/Text-Files)
+* USERDEFINE
+* WARP
+* WORLD
 
 ## Other information
 
