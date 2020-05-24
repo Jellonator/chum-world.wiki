@@ -1,6 +1,8 @@
-# TMESH (Totem Mesh?)
+# MESH files
 
-The TMESH format isn't fully understood.
+MESH files contain 3D model data. MESH files on all platforms contain vertex coordinates. Only Gamecube MESH files contain texture coordinate and normal vector data, while PS2 MESH files do not. It is possible that this data is stored in SKIN files instead.
+
+This file format typically ends in ".TMESH".
 
 ## Basic types
 
@@ -42,14 +44,14 @@ struct TMesh {
     uint16_t padding_mult; // Used to calculate padding (always either 0 or 4)
     uint32_t num_vertices; // Number of vertices
     Vector3 vertices[num_vertices]; // Vertex data
-    uint32_t num_texcoords; // Number of texture coordinates
+    uint32_t num_texcoords; // Number of texture coordinates (Always 0 on Playstation 2)
     Vector2 texcoords[num_texcoords]; // Texture coordinate data
-    uint32_t num_normals; // Number of normals
+    uint32_t num_normals; // Number of normals (Always 0 on Playstation 2)
     Vector3 normals[num_normals]; // Normal data
     uint32_t num_strips; // Number of strips
     Strip strips[num_strips]; // Strip data (Note that they are not equally sized)
     char unknown2[num_strips * padding_mult]; // Currently unknown, assumed to be padding. Could possibly be strip data.
-    uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips)
+    uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips on Gamecube, or 0 on Playstation2)
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
     uint32_t num_materials; // The number of materials that this mesh refers to
     uint32_t materials[num_materials]; // Material IDs; referred to by CRC32 hash of filename
@@ -139,7 +141,3 @@ for (uint32_t i = 0; i < num_strips; ++i) {
     }
 }
 ```
-
-## Notes on PS2 build
-
-The PS2 version of the game does not store texture coordinate or normal data in the TMESH files. I assume they are stored in the TSKIN files.
