@@ -8,33 +8,35 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 
 ## Pages for individual file formats
 
-* ANIMATION
-* [BITMAP](https://github.com/Jellonator/chum-world/wiki/BITMAP-Files)
-* CAMERA
-* CAMERAZONE
-* COLLISIONVOL
-* GAMEOBJ
-* HFOG
-* LIGHT
-* LOD
-* MATERIAL
-* MATERIALANIM
-* MATERIALOBJ
-* [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files)
-* NODE
-* OCCLUDER
-* OMNI
-* PARTICLES
-* ROTSHAPE
-* RTC
-* SKIN
-* [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files)
-* SPLINE
-* SURFACE
-* [TXT](https://github.com/Jellonator/chum-world/wiki/Text-Files)
-* USERDEFINE
-* WARP
-* WORLD
+| type | uses |
+|------|------|
+| ANIMATION | Unknown, but most likely related to animations |
+| [BITMAP](https://github.com/Jellonator/chum-world/wiki/BITMAP-Files) | Textures/bitmap data |
+| CAMERA | Unknown but most likely related to cameras |
+| CAMERAZONE | Unknown but most likely related to cameras |
+| COLLISIONVOL | Unknown, but most likely related to collision shapes |
+| GAMEOBJ | Unknown |
+| HFOG | Unknown, but most likely related to fog |
+| LIGHT | Unknown, but most likely related to lighting |
+| LOD | Unknown, but most likely means "Level of Detail" |
+| MATERIAL | Unknown, but it is related to applying textures to MESH files, and contains references to BITMAP files |
+| MATERIALANIM | Unknown |
+| MATERIALOBJ | Unknown |
+| [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files) | 3D mesh data
+| NODE | Node data, arranges game objects as some kind of node tree |
+| OCCLUDER | Unknown, but somehow related to occlusion. |
+| OMNI | Unknown, probably some kind of omni light? (light that emits in all directions) |
+| PARTICLES | Particle emitter data |
+| ROTSHAPE | Unknown |
+| RTC | Unknown |
+| SKIN | Somehow related to MESH format |
+| [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
+| SPLINE | Unknown, but probably used for paths (e.g. Jellyfish or the Squidward race) |
+| SURFACE | Unknown |
+| [TXT](https://github.com/Jellonator/chum-world/wiki/Text-Files) | Text files, translation data, and compiled Python scripts. |
+| USERDEFINE | Unsure |
+| WARP | Most likely used to warp the player to different areas. |
+| WORLD | World data, contains the layout of all of the entities. |
 
 ## Other information
 
