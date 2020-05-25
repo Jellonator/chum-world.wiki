@@ -33,7 +33,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
 | SPLINE | Unknown, but probably used for paths (e.g. Jellyfish or the Squidward race) |
 | SURFACE | Unknown |
-| [TXT](https://github.com/Jellonator/chum-world/wiki/Text-Files) | Text files, translation data, and compiled Python scripts. |
+| [TXT](https://github.com/Jellonator/chum-world/wiki/TXT-Files) | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](https://github.com/Jellonator/chum-world/wiki/USERDEFINE-files) | Custom tags applied to NODE files. |
 | WARP | Most likely used to warp the player to different areas. |
 | WORLD | World data, contains the layout of all of the entities. |
