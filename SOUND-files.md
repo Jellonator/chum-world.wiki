@@ -24,6 +24,7 @@ uint16_t first_header; // Equivalent to the first ADPCM frame header
 uint16_t unknown9; // Always 0
 uint32_t unknown10; // Unknown value between 0 and 255 
 uint32_t unknown11; // Unknown
+uint8_t data[data_length]; // ADPCM data
 ```
 
 It is very likely that some of the unknown data relates to DSPADPCM's loop feature, but this feature is never used in any known games, so data relating to looping is zeroed out.
