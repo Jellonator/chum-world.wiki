@@ -17,7 +17,8 @@ struct BitmapHeader {
     uint8_t flags; // Unsure, probably related to texture wrapping and mipmaps (usually either 0, 1, 2, or 7)
     uint8_t palette_format; // Palette format (Only used for certain data formats)
     uint8_t opacity_level; // Determines what kind of opacity this texture will need. 0 = fully opaque, 1 = sharp transparency (always either 'on' or 'off'), 2 = gradual transparency (fading; e.g. for certain particles or decals)
-    uint16_t filter; // Unsure, but most likely related to texture filtering (usually either 1, 4, or 5)
+    uint8_t unknown; // Always 0
+    uint8_t filter; // Unsure, but most likely related to texture filtering (usually either 1, 4, or 5)
 };
 ```
 
