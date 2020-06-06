@@ -24,9 +24,9 @@ struct Surface {
     uint32_t num_normals;
     Vector3 normals[num_normals]; // 12 bytes each
     uint32_t num_unk5;
-    char unk5[104][num_unk5]; // 112 bytes on PS2
+    char unk5[104][num_unk5]; // 112 bytes on PS2, contains a 4x4 matrix
     uint32_t num_unk6;
-    char unk6[2][num_unk6];
+    uint16_t unk6[num_unk6]; // Index into either surfaces or unk5
     uint32_t num_unk7;
     char unk7[24][num_unk7]; // 32 bytes on PS2
     uint8_t weird;
@@ -43,12 +43,13 @@ This represents a surface
 
 ```C
 struct Surface {
-    float unknown[20]; // unknown floats
+    float unknown[8]; // unknown floats
+    float unknown2[12]; // More unknown floats; these are constrained to [0.0, 1.0]
     uint16_t normal_indices[4];
     uint16_t curve_indices[4];
-    uint32_t unknown2;
+    uint32_t curve_order; // Curve order
     char unknown3[32];
-    uint32_t unknown4;
+    uint32_t index_n6; // Index into unk6
     int32_t material_id;
 };
 ```
