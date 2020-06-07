@@ -2,40 +2,55 @@
 
 These are used to animate textures. For example, a texture may be horizontally scrolled over its lifetime.
 
+There are 10 tracks that the MaterialAnimation structure keeps track of:
+
+| Track | Name | Description |
+|-------|------|-------------|
+| 1 | Texture | Changes the texture to a different BITMAP |
+| 2 | Scroll | Scrolls/translates the texture |
+| 3 | Stretch | Stretches/scales the texture |
+| 4 | Rotate | Rotates the texture |
+| 5 | Color | Changes the texture's color |
+| 6 | ? | Unknown |
+| 7 | Alpha | Changes the texture's opacity |
+| 8 | ? | Unknown |
+| 9 | ? | Unknown |
+| 10 | ? | Unknown |
+
 ## MATERIALANIM format
 
 ```C
 struct MaterialAnimation {
     uint8_t unknown1;
     float length; // Length of the animation in seconds (multiply by 60 for frames)
-    uint16_t unknown3; // Always 1
+    uint16_t texture_interpolation; // Always 1
     uint32_t num_texture_frames;
     TextureFrame texture_frames[num_texture_frames];
-    uint16_t unknown4; // Always 2
+    uint16_t scroll_interpolation; // Always 2
     uint32_t num_scroll_frames;
     ScrollFrame scroll_frames[num_scroll_frames];
-    uint16_t unknown5; // Always either 2 or 3
+    uint16_t stretch_interpolation; // Always either 2 or 3
     uint32_t num_stretch_frames;
     StretchFrame stretch_frames[num_stretch_frames];
-    uint16_t unknown6; // Always either 2 or 3
+    uint16_t rotation_interpolation; // Always either 2 or 3
     uint32_t num_rotate_frames;
     RotateFrame rotate_frames[num_rotate_frames];
-    uint16_t unknown7; // Always 2
+    uint16_t color_interpolation; // Always 2
     uint32_t num_color_frames;
     ColorFrame color_frames[num_color_frames];
-    uint16_t unknown8; // Always 2
+    uint16_t unknown_interpolation; // Always 2
     uint32_t num_unknown_frames;
     UnknownFrame unknown_frames[num_unknown_frames];
-    uint16_t unknown9; // Always 2
+    uint16_t alpha_interpolation; // Always 2
     uint32_t num_alpha_frames;
     AlphaFrame alpha_frames[num_alpha_frames];
-    uint16_t unknown10; // Always 1
+    uint16_t unknownpart1_interpolation; // Always 1
     uint32_t num_unknownpart1_frames;
     UnknownFramePart unknownpart1_frames[num_unknownpart1_frames];
-    uint16_t unknown11; // Always 1
+    uint16_t unknownpart2_interpolation; // Always 1
     uint32_t num_unknownpart2_frames; // always equal to num_unknownpart1_frames
     UnknownFramePart unknownpart2_frames[num_unknownpart2_frames];
-    uint16_t unknown12; // Always 1
+    uint16_t unknownpart3_interpolation; // Always 1
     uint32_t num_unknownpart3_frames; // always equal to num_unknownpart1_frames
     UnknownFramePart unknownpart3_frames[num_unknownpart3_frames];
     int32_t material_id; // ID of a MATERIAL
