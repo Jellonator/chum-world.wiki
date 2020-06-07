@@ -50,7 +50,7 @@ struct Surface {
     uint32_t curve_order; // Curve order
     char unknown3[32];
     uint32_t index_n6; // Index into unk6
-    int32_t material_id;
+    int32_t materialanim_id; // ID of a MATERIALANIM
 };
 ```
 
