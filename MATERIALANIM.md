@@ -2,7 +2,7 @@
 
 These are used to animate textures. For example, a texture may be horizontally scrolled over its lifetime.
 
-# MATERIALANIM format
+## MATERIALANIM format
 
 ```C
 struct MaterialAnimation {
@@ -20,27 +20,31 @@ struct MaterialAnimation {
     uint16_t unknown6; // Always either 2 or 3
     uint32_t num_rotate_frames;
     RotateFrame rotate_frames[num_rotate_frames];
-    uint16_t unknown7;
+    uint16_t unknown7; // Always 2
     uint32_t num_color_frames;
     ColorFrame color_frames[num_color_frames];
-    uint16_t unknown8;
+    uint16_t unknown8; // Always 2
     uint32_t num_unknown_frames;
     UnknownFrame unknown_frames[num_unknown_frames];
-    uint16_t unknown9;
+    uint16_t unknown9; // Always 2
     uint32_t num_alpha_frames;
     AlphaFrame alpha_frames[num_alpha_frames];
-    uint16_t unknown10;
+    uint16_t unknown10; // Always 1
     uint32_t num_unknownpart1_frames;
     UnknownFramePart unknownpart1_frames[num_unknownpart1_frames];
-    uint16_t unknown11;
+    uint16_t unknown11; // Always 1
     uint32_t num_unknownpart2_frames; // always equal to num_unknownpart1_frames
     UnknownFramePart unknownpart2_frames[num_unknownpart2_frames];
-    uint16_t unknown12;
+    uint16_t unknown12; // Always 1
     uint32_t num_unknownpart3_frames; // always equal to num_unknownpart1_frames
     UnknownFramePart unknownpart3_frames[num_unknownpart3_frames];
     int32_t material_id; // ID of a MATERIAL
 }
 ```
+
+## MATERIALANIM structures
+
+### TextureFrame
 
 ```C
 struct TextureFrame {
@@ -48,6 +52,10 @@ struct TextureFrame {
     uint16_t frame;
 }
 ```
+
+Changes the texture on the specified frame.
+
+### ScrollFrame
 
 ```C
 struct ScrollFrame {
@@ -58,6 +66,10 @@ struct ScrollFrame {
 }
 ```
 
+Translates the texture on the specified frame.
+
+### StretchFrame
+
 ```C
 struct StretchFrame {
     uint16_t frame;
@@ -67,6 +79,10 @@ struct StretchFrame {
 }
 ```
 
+Stretches the texture on the specified frame.
+
+### RotationFrame
+
 ```C
 struct RotationFrame {
     uint16_t frame;
@@ -74,6 +90,10 @@ struct RotationFrame {
     float rotation; // Texture rotation (origin is center)
 }
 ```
+
+Rotates the texture on the specified frame.
+
+### ColorFrame
 
 ```C
 struct ColorFrame {
@@ -85,6 +105,10 @@ struct ColorFrame {
 }
 ```
 
+Changes the color of the texture on the specified frame.
+
+### UnknownFrame
+
 ```C
 struct UnknownFrame {
     uint16_t frame;
@@ -92,6 +116,10 @@ struct UnknownFrame {
     float values[3]; // Unsure
 }
 ```
+
+This value has three floats. The usage of these are unknown.
+
+### AlphaFrame
 
 ```C
 struct AlphaFrame {
@@ -101,6 +129,10 @@ struct AlphaFrame {
 }
 ```
 
+Changes the opacity of the texture on the specified frame.
+
+### UnknownFramePart
+
 ```C
 struct UnknownFramePart {
     uint16_t frame;
@@ -108,3 +140,5 @@ struct UnknownFramePart {
     char unk[4];
 }
 ```
+
+There are three tracks near the end of the MaterialAnimation structure which are 8 bytes in length, and all of which have the same number of elements. Whether or not they share the same structure is unknown.
