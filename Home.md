@@ -19,8 +19,8 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | HFOG | Unknown, but most likely related to fog |
 | LIGHT | Unknown, but most likely related to lighting |
 | LOD | Unknown, but most likely means "Level of Detail" |
-| MATERIAL | Unknown, but it is related to applying textures to MESH files, and contains references to BITMAP files |
-| MATERIALANIM | Unknown |
+| [MATERIAL](https://github.com/Jellonator/chum-world/wiki/MATERIAL-file) | Still partially unknown, but it is related to applying textures to MESH files, and contains references to BITMAP files |
+| [MATERIALANIM](https://github.com/Jellonator/chum-world/wiki/MATERIALANIM-file) | Contains information about animated materials. This allows for texture animations, such as flowing water. |
 | [MATERIALOBJ](https://github.com/Jellonator/chum-world/wiki/MATERIALOBJ-files) | A list of MATERIALANIM references. |
 | [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files) | 3D mesh data
 | NODE | Node data, arranges game objects as some kind of node tree |
@@ -32,7 +32,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | SKIN | Somehow related to MESH format |
 | [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
 | SPLINE | Unknown, but probably used for paths (e.g. Jellyfish or the Squidward race) |
-| SURFACE | Unknown |
+| [SURFACE](https://github.com/Jellonator/chum-world/wiki/SURFACE-files) | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](https://github.com/Jellonator/chum-world/wiki/TXT-Files) | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](https://github.com/Jellonator/chum-world/wiki/USERDEFINE-files) | Custom tags applied to NODE files. |
 | WARP | Most likely used to warp the player to different areas. |
