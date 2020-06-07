@@ -2,10 +2,12 @@
 
 These are used to animate textures. For example, a texture may be horizontally scrolled over its lifetime.
 
+## Tracks
+
 There are 10 tracks that the MaterialAnimation structure keeps track of:
 
 | Track | Name | Description |
-|-------|------|-------------|
+|------:|------|-------------|
 | 1 | Texture | Changes the texture to a different BITMAP |
 | 2 | Scroll | Scrolls/translates the texture |
 | 3 | Stretch | Stretches/scales the texture |
@@ -16,6 +18,18 @@ There are 10 tracks that the MaterialAnimation structure keeps track of:
 | 8 | ? | Unknown |
 | 9 | ? | Unknown |
 | 10 | ? | Unknown |
+
+## Interpolation
+
+There are three interpolation values that are used:
+
+| ID | Usage |
+|---:|-------|
+| 1 | Discrete; no interpolation. |
+| 2 | Linear interpolation. |
+| 3 | Although this value is used, the data that it is used with is always empty. |
+
+
 
 ## MATERIALANIM format
 
