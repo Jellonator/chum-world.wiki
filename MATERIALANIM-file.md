@@ -19,6 +19,16 @@ There are 10 tracks that the MaterialAnimation structure keeps track of:
 | 9 | ? | Unknown |
 | 10 | ? | Unknown |
 
+The Stretch, Scroll, and Rotate tracks are used to compute a 3x3 matrix transform for the texture coordinates. The computed transform overrides the matrix defined in the MATERIAL file (and often, the first matrix that is computed is equivalent to the matrix defined in the MATERIAL file).
+
+In order to compute the transform matrix, the following matrix multiplication is used (matrix multiplication is performed in reverse order):
+```C++
+offset1 = {{ 1.0, 0.0, 0.0}, { 0.0, 1.0, 0.0}, { 0.5,  0.5, 1.0}};
+offset2 = {{ 1.0, 0.0, 0.0}, { 0.0, 1.0, 0.0}, {-0.5, -0.5, 1.0}};
+finalmat = offset1 * scroll * scale * rotation * offset2;
+```
+where `scroll` is the translation matrix, `scale` is the scale matrix, and `rotation` is the rotation matrix. The `offset1` and `offset2` matrices are used to set the origin of the texture at `(0.5, 0.5)`.
+
 ## Interpolation
 
 There are three interpolation values that are used:
