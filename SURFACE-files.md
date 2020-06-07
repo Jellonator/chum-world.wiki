@@ -43,7 +43,7 @@ This represents a surface
 
 ```C
 struct Surface {
-    float unknown[8]; // unknown floats
+    Vector2 texcoords[8]; // texture coordinates
     float unknown2[12]; // More unknown floats; these are constrained to [0.0, 1.0]
     uint16_t normal_indices[4];
     uint16_t curve_indices[4];
