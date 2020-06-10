@@ -31,7 +31,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | RTC | Unknown, but probably related to cutscenes (Real Time Custscene?) |
 | SKIN | Somehow related to MESH format |
 | [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
-| SPLINE | Unknown, but probably used for paths (e.g. Jellyfish or the Squidward race) |
+| [SPLINE](https://github.com/Jellonator/chum-world/wiki/SPLINE) | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
 | [SURFACE](https://github.com/Jellonator/chum-world/wiki/SURFACE-files) | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](https://github.com/Jellonator/chum-world/wiki/TXT-Files) | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](https://github.com/Jellonator/chum-world/wiki/USERDEFINE-files) | Custom tags applied to NODE files. |
