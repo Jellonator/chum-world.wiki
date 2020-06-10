@@ -38,6 +38,65 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | WARP | Most likely used to warp the player to different areas. |
 | WORLD | World data, contains the layout of all of the entities. |
 
+## Common structures
+
+Here are some common structures that appear throughout the games' data:
+
+```C
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+}
+```
+
+```C
+struct Vector2 {
+    float x;
+    float y;
+}
+```
+
+```C
+struct Mat4x4 {
+    float transform[16];
+}
+```
+
+
+```C
+struct Mat3x3 {
+    float transform[9];
+}
+```
+
+## Transformation header
+
+Many files contain a 96 byte header that consists of the following data:
+
+```C
+struct TransformationHeader{
+    float unknown[4];
+    Mat4x4 transform;
+    char junk[16];
+}
+```
+
+These are the file types that contain this structure:
+ * SPLINE
+ * HFOG
+ * COLLISIONVOL
+ * MESH
+ * CAMERAZONE
+ * SURFACE
+ * SKIN
+ * ROTSHAPE
+ * PARTICLES
+ * OMNI
+ * OCCLUDER
+ * LOD
+ * LIGHT
+
 ## Other information
 
 Junk Data: https://github.com/Jellonator/chum-world/wiki/Junk-data
