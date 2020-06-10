@@ -44,8 +44,8 @@ Sections also have eight pre-calculated subsections, which can be used to get a 
 
 ```c
 struct SplineSubsection {
-    float point1[3];
-    float point2[3];
+    Vector3 point1;
+    Vector3 point2;
     float subsection_length; // The length of this subsection
 }
 ```
