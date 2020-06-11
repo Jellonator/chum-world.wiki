@@ -19,7 +19,7 @@ struct RotShape {
     Vector3 size[2];
     uint32_t unknown9; // Always 4, might correlate with number of 'texcoords'?
     Vector2 texcoords[4]; // Always {{0.0, 0.0}, {1.0, 0.0}, {1.0, 1.0}, {0.0, 1.0}}
-    uint32_t unknown10; // Always 10, might correlate with number of 'materialanim_id'?
+    uint32_t unknown10; // Always 1, might correlate with number of 'materialanim_id'?
     int32_t materialanim_id; // Animated material ID
     uint16_t billboard_mode;
 }
