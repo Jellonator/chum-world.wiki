@@ -27,7 +27,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | OCCLUDER | Unknown, but somehow related to occlusion. |
 | OMNI | Unknown, probably some kind of omni light? (light that emits in all directions) |
 | PARTICLES | Particle emitter data |
-| ROTSHAPE | Unknown |
+| [ROTSHAPE](https://github.com/Jellonator/chum-world/wiki/ROTSHAPE) | Rotating shapes that face the camera. |
 | RTC | Unknown, but probably related to cutscenes (Real Time Custscene?) |
 | SKIN | Somehow related to MESH format |
 | [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
