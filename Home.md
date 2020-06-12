@@ -17,7 +17,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | COLLISIONVOL | Unknown, but most likely related to collision shapes |
 | GAMEOBJ | Unknown |
 | HFOG | Unknown, but most likely related to fog |
-| LIGHT | Unknown, but most likely related to lighting |
+| [LIGHT](https://github.com/Jellonator/chum-world/wiki/LIGHT) | Directional lights, still mostly unknown |
 | LOD | Unknown, but most likely means "Level of Detail" |
 | [MATERIAL](https://github.com/Jellonator/chum-world/wiki/MATERIAL-file) | Still partially unknown, but it is related to applying textures to MESH files, and contains references to BITMAP files |
 | [MATERIALANIM](https://github.com/Jellonator/chum-world/wiki/MATERIALANIM-file) | Contains information about animated materials. This allows for texture animations, such as flowing water. |
@@ -25,7 +25,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files) | 3D mesh data
 | NODE | Node data, arranges game objects as some kind of node tree |
 | OCCLUDER | Unknown, but somehow related to occlusion. |
-| OMNI | Unknown, probably some kind of omni light? (light that emits in all directions) |
+| [OMNI](https://github.com/Jellonator/chum-world/wiki/OMNI) | Unknown, probably some kind of omni light? (light that emits in all directions) |
 | PARTICLES | Particle emitter data |
 | [ROTSHAPE](https://github.com/Jellonator/chum-world/wiki/ROTSHAPE) | Rotating shapes that face the camera. |
 | RTC | Unknown, but probably related to cutscenes (Real Time Custscene?) |
