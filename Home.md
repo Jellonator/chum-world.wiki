@@ -79,23 +79,30 @@ struct TransformationHeader{
     float unknown[4];
     Mat4x4 transform;
     char junk[16];
+    uint16_t type;
+    uint16_t subtype; // ?
 }
 ```
 
 These are the file types that contain this structure:
- * SPLINE
- * HFOG
- * COLLISIONVOL
- * MESH
- * CAMERAZONE
- * SURFACE
- * SKIN
- * ROTSHAPE
- * PARTICLES
- * OMNI
- * OCCLUDER
- * LOD
- * LIGHT
+
+| Name         | Type | Valid Subtypes |
+|:-------------|-----:|---------------:|
+| CAMERAZONE   | 11 | 56 |
+| COLLISIONVOL | 14 | 16 |
+| HFOG         | 13 | 48 |
+| LIGHT        | 12 | 48 |
+| LOD          |  5 | 0, 2 |
+| MESH         |  6 | 0, 4 |
+| OMNI         | 16 | 0 |
+| OCCLUDER     | 10 | 56 |
+| PARTICLES    | 18 | 96 |
+| ROTSHAPE     |  4 | 0 |
+| SKIN         |  3 | 0, 2 |
+| SPLINE       |  2 | 56, 184, 312, 440 |
+| SURFACE      |  1 | 392, 396 |
+
+The purpose of the `subtype` value is unknown.
 
 ## Other information
 
