@@ -24,7 +24,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [MATERIALOBJ](https://github.com/Jellonator/chum-world/wiki/MATERIALOBJ-files) | A list of MATERIALANIM references. |
 | [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files) | 3D mesh data
 | NODE | Node data, arranges game objects as some kind of node tree |
-| OCCLUDER | Unknown, but somehow related to occlusion. |
+| [OCCLUDER](https://github.com/Jellonator/chum-world/wiki/OCCLUDER) | Still partially unknown, might be related to either ambient occlusion or occlusion culling |
 | [OMNI](https://github.com/Jellonator/chum-world/wiki/OMNI) | Unknown, probably some kind of omni light? (light that emits in all directions) |
 | PARTICLES | Particle emitter data |
 | [ROTSHAPE](https://github.com/Jellonator/chum-world/wiki/ROTSHAPE) | Rotating shapes that face the camera. |
