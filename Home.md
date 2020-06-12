@@ -81,6 +81,7 @@ struct TransformationHeader{
     char junk[16];
     uint16_t type;
     uint16_t subtype; // ?
+    // Rest of file's data begins here
 }
 ```
 
@@ -88,19 +89,19 @@ These are the file types that contain this structure:
 
 | Name         | Type | Valid Subtypes |
 |:-------------|-----:|---------------:|
-| CAMERAZONE   | 11 | 56 |
-| COLLISIONVOL | 14 | 16 |
-| HFOG         | 13 | 48 |
-| LIGHT        | 12 | 48 |
+| SURFACE      |  1 | 392, 396 |
+| SPLINE       |  2 | 56, 184, 312, 440 |
+| SKIN         |  3 | 0, 2 |
+| ROTSHAPE     |  4 | 0 |
 | LOD          |  5 | 0, 2 |
 | MESH         |  6 | 0, 4 |
-| OMNI         | 16 | 0 |
 | OCCLUDER     | 10 | 56 |
+| CAMERAZONE   | 11 | 56 |
+| LIGHT        | 12 | 48 |
+| HFOG         | 13 | 48 |
+| COLLISIONVOL | 14 | 16 |
+| OMNI         | 16 | 0 |
 | PARTICLES    | 18 | 96 |
-| ROTSHAPE     |  4 | 0 |
-| SKIN         |  3 | 0, 2 |
-| SPLINE       |  2 | 56, 184, 312, 440 |
-| SURFACE      |  1 | 392, 396 |
 
 The purpose of the `subtype` value is unknown.
 
