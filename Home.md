@@ -35,7 +35,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [SURFACE](https://github.com/Jellonator/chum-world/wiki/SURFACE-files) | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](https://github.com/Jellonator/chum-world/wiki/TXT-Files) | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](https://github.com/Jellonator/chum-world/wiki/USERDEFINE-files) | Custom tags applied to NODE files. |
-| WARP | Most likely used to warp the player to different areas. |
+| [WARP](https://github.com/Jellonator/chum-world/wiki/WARP) | Exact usage is unknown, but they most likely are used to warp the player to different areas. The format is fairly simple. |
 | WORLD | World data, contains the layout of all of the entities. |
 
 ## Common structures
