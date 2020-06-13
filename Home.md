@@ -113,6 +113,8 @@ These are the file types that contain this structure:
 | OMNI         | 16 | 0 |
 | PARTICLES    | 18 | 96 |
 
+The purpose of the `type` value is so that objects know how to interpret the file when they are loaded; for example, an object may load a LIGHT or an OMNI light in the same location, and the `type` byte lets the object know how to treat this file.
+
 The purpose of the `subtype` value is unknown.
 
 ## Other information
