@@ -19,6 +19,7 @@ struct Light {
     float f11; // Range: [0.0, 1.0]
     float f12; // Range: [0.0, 1.0]
     uint8_t unknown13; // Always 1
+    char junk[3];
     // Considering the size of the following three floats, they might be related to range
     float f14; // Range: [-279.6500, 165.8996]
     float f15; // Range: [-251.3200, 224.9432]
