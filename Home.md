@@ -8,35 +8,45 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 
 ## Pages for individual file formats
 
-| type | uses |
-|------|------|
-| ANIMATION | Unknown, but most likely related to animations |
-| [BITMAP](https://github.com/Jellonator/chum-world/wiki/BITMAP-Files) | Textures/bitmap data |
-| CAMERA | Unknown but most likely related to cameras |
-| CAMERAZONE | Unknown but most likely related to cameras |
-| COLLISIONVOL | Unknown, but most likely related to collision shapes |
-| GAMEOBJ | Unknown |
-| HFOG | Unknown, but most likely related to fog |
-| [LIGHT](https://github.com/Jellonator/chum-world/wiki/LIGHT) | Directional lights, still mostly unknown |
-| LOD | Unknown, but most likely means "Level of Detail" |
-| [MATERIAL](https://github.com/Jellonator/chum-world/wiki/MATERIAL-file) | Still partially unknown, but it is related to applying textures to MESH files, and contains references to BITMAP files |
-| [MATERIALANIM](https://github.com/Jellonator/chum-world/wiki/MATERIALANIM-file) | Contains information about animated materials. This allows for texture animations, such as flowing water. |
-| [MATERIALOBJ](https://github.com/Jellonator/chum-world/wiki/MATERIALOBJ-files) | A list of MATERIALANIM references. |
-| [MESH](https://github.com/Jellonator/chum-world/wiki/MESH-files) | 3D mesh data
-| NODE | Node data, arranges game objects as some kind of node tree |
-| [OCCLUDER](https://github.com/Jellonator/chum-world/wiki/OCCLUDER) | Still partially unknown, might be related to either ambient occlusion or occlusion culling |
-| [OMNI](https://github.com/Jellonator/chum-world/wiki/OMNI) | Unknown, probably some kind of omni light? (light that emits in all directions) |
-| PARTICLES | Particle emitter data |
-| [ROTSHAPE](https://github.com/Jellonator/chum-world/wiki/ROTSHAPE) | Rotating shapes that face the camera. |
-| RTC | Unknown, but probably related to cutscenes (Real Time Custscene?) |
-| SKIN | Somehow related to MESH format |
-| [SOUND](https://github.com/Jellonator/chum-world/wiki/SOUND-files) | Sound effect data |
-| [SPLINE](https://github.com/Jellonator/chum-world/wiki/SPLINE) | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
-| [SURFACE](https://github.com/Jellonator/chum-world/wiki/SURFACE-files) | 3D Surface files, used for level geometry and collision shapes. |
-| [TXT](https://github.com/Jellonator/chum-world/wiki/TXT-Files) | Text files, translation data, and compiled Python scripts. |
-| [USERDEFINE](https://github.com/Jellonator/chum-world/wiki/USERDEFINE-files) | Custom tags applied to NODE files. |
-| [WARP](https://github.com/Jellonator/chum-world/wiki/WARP) | Exact usage is unknown, but they most likely are used to warp the player to different areas. The format is fairly simple. |
-| WORLD | World data, contains the layout of all of the entities. |
+| type | status | usage |
+|------|--------|-------|
+| ANIMATION                       |   Unsolved | Mesh/skin animations |
+| [BITMAP](../BITMAP)             |  Solvedish | Textures/bitmap data |
+| CAMERA                          |   Unsolved | Unknown but most likely related to cameras |
+| CAMERAZONE                      |   Unsolved | Unknown but most likely related to cameras |
+| COLLISIONVOL                    |   Unsolved | Unknown, but most likely related to collision shapes |
+| GAMEOBJ                         |   Unsolved | Unknown |
+| HFOG                            |   Unsolved | Unknown, but most likely related to fog |
+| [LIGHT](../LIGHT)               | Structured | Directional lights, such as a sun |
+| LOD                             |   Unsolved | Unknown, but most likely means "Level of Detail" |
+| [MATERIAL](../MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
+| [MATERIALANIM](../MATERIALANIM) | Structured | Contains information about animated materials. This allows for texture animations, such as flowing water. |
+| [MATERIALOBJ](../MATERIALOBJ)   |     Solved | A list of MATERIALANIM references. |
+| [MESH](../MESH)                 |   Readable | 3D mesh data |
+| NODE                            |   Unsolved | Node data, arranges game objects as some kind of node tree |
+| [OCCLUDER](../OCCLUDER)         |    Partial | May be related to ambient occlusion or occlusion culling |
+| [OMNI](../OMNI)                 | Structured | light that emits in all directions |
+| PARTICLES                       |   Unsolved | Particle emitter data |
+| [ROTSHAPE](../ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
+| RTC                             |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
+| [SKIN](../SKIN)                 |    Partial | Somehow related to MESH format |
+| [SOUND](../SOUND)               |   Readable |Sound effect data |
+| [SPLINE](../SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
+| [SURFACE](../SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
+| [TXT](../TXT)                   |     Solved | Text files, translation data, and compiled Python scripts. |
+| [USERDEFINE](../USERDEFINE) | Custom tags applied to NODE files. |
+| [WARP](../WARP)                 |     Solved | Exact usage is unknown, but they most likely are used to warp the player to different areas. The format is fairly simple. |
+| WORLD                           |   Unsolved | World data, contains the layout of all of the entities. |
+
+Solve status:
+ * Unsolved - Format is almost entirely unknown.
+ * Partial - Part of the structure of known, but not all of it.
+ * Structured - The structure of the format is known, but the purpose of certain values are still unknown.
+ * Readable - The format is known well enough to extract the data from the game.
+ * Solved - Format is known to the point where data can be read from and written to the game, allowing for modifications of that file type.
+ * Solvedish - Solved, but there's a couple unknown values which have safe defaults.
+
+Note that the solve statuses only apply to the Nintendo Gamecube build of the game. The PS2 build is much less well known, although many of the structures are very similar. Keep in mind the PS2 is little-endian while the Gamecube is big-endian.
 
 ## Common structures
 
