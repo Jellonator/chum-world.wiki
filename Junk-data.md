@@ -2,11 +2,15 @@
 
 If you see me refer to some data in a file as 'junk data', I literally mean that data is completely meaningless. A lot of files contain data that has no real 'function' in relation to the rest of the file. This makes the data difficult to understand and pick apart, so knowing what is and is not 'junk' is very beneficial.
 
-### Purposes of junk data
+### How junk data is created
 
-A lot of junk data tends to be used for padding. For example, a lot of the data in DGC archives are zeroes, so that the contents of the archive align to 0x800 byte regions. Since the Gamecube was disk based, this made disk reads faster. Unfortunately, not all junk data is zeroes.
+There are many reasons that junk data may exist. Typically this is either from padding data to disk sectors, fixed length C strings having extra data, struct alignment, or conditional data.
 
-### Why junk data is sometimes not zeroed out
+#### Padding
+
+A lot of junk data tends to be used for padding. For example, a lot of the data in DGC archives are zeroes, so that the contents of the archive align to 0x800 byte regions. Since the Gamecube was disk based, this made disk reads faster.
+
+#### C strings
 
 This usually arises when uninitialized memory is written to a file. Uninitialized memory is memory that has been allocated, but has not been written to. Consider the following code:
 
@@ -15,6 +19,33 @@ char data[20] = "Hello, world!";
 ```
 
 The first 14 bytes of 'data' have been assigned to the string "Hello, world!" (null terminator included). The last 6 bytes of this data are uninitialized, and could be anything (but this doesn't matter in practice because those bytes are ignored).
+
+#### Struct alignment
+
+Sometimes junk data arises from struct alignment. For example, consider the following structure:
+
+```C
+struct MyData {
+    uint8_t x;
+    uint32_t y;
+}
+```
+
+Many platforms can only read data from certain locations. A single byte can be read from anywhere in memory, but a 32-bit integer must be aligned to 4 bytes. To make it so that the above structure always has `y` aligned to 4 bytes, the following structure will be used by a C compiler instead:
+
+```C
+struct MyData {
+    uint8_t x;
+    uint8_t __padding[3]; // 3 bytes of padding
+    uint32_t y;
+}
+```
+
+When creating instances of `MyData`, the padding will be uninitialized, and this same uninitialized data will be written to the disk. For example, the `unknown13` value in [LIGHT](https://github.com/Jellonator/chum-world/wiki/LIGHT) files is padded with three junk bytes.
+
+#### Conditional data
+
+Some data is only written do under certain conditions, and stays uninitialized otherwise. This kind of data is the hardest to determine, since it appears to be junk data, and on occasion may only be initialized in extreme conditions. Although not known for sure, there is some data in [MATERIAL](https://github.com/Jellonator/chum-world/wiki/MATERIAL) files that might be conditional data.
 
 ### Determining junk data
 
