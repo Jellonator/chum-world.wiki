@@ -36,7 +36,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [TXT](../TXT)                   |     Solved | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](../USERDEFINE)     |     Solved | Custom tags applied to NODE files. |
 | [WARP](../WARP)                 |     Solved | Exact usage is unknown, but they most likely are used to warp the player to different areas. The format is fairly simple. |
-| WORLD                           |   Unsolved | World data, contains the layout of all of the entities. |
+| [WORLD](../WORLD)               |    Partial | World data, contains the layout of all of the entities. |
 
 Solve status:
  * Unsolved - Format is almost entirely unknown.
