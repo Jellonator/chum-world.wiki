@@ -53,3 +53,12 @@ struct NodeResourceUnion_Data {
 
 This variant is used when `resource_id` refers to a resource of type SURFACE, ROTSHAPE, MESH, or PARTICLES.
 `data_id` is often the hash of the string that `subtype_id` hashes, but with "_DATA" concatenated to the end; for example, if `subtype_id` is the hash of "GOOBUBBLEPOP", then `data_id` is the hash of "GOOBUBBLEPOP_DATA".
+
+| Resource Type | datatype_id (hash of) |
+|---------------|-----------------------|
+|       SURFACE |           SURFACEDATA |
+|          SKIN |                  SKEL |
+|      ROTSHAPE |          ROTSHAPEDATA |
+|           LOD |               LODDATA |
+|          MESH |              MESHDATA |
+|     PARTICLES |         PARTICLESDATA |
