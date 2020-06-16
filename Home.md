@@ -105,6 +105,7 @@ These are the file types that contain this structure:
 | ROTSHAPE     |  4 | 0 |
 | LOD          |  5 | 0, 2 |
 | MESH         |  6 | 0, 4 |
+| CAMERA*      |  7 | 32 |
 | OCCLUDER     | 10 | 56 |
 | CAMERAZONE   | 11 | 56 |
 | LIGHT        | 12 | 48 |
@@ -112,6 +113,8 @@ These are the file types that contain this structure:
 | COLLISIONVOL | 14 | 16 |
 | OMNI         | 16 | 0 |
 | PARTICLES    | 18 | 96 |
+
+\* This type has junk data in place of the `transform` value.
 
 The purpose of the `type` value is so that objects know how to interpret the file when they are loaded; for example, an object may load a LIGHT or an OMNI light in the same location, and the `type` byte lets the object know how to treat this file.
 
