@@ -13,6 +13,8 @@ struct Node {
 }
 ```
 
+## NodeResourceUnion
+
 ```C
 union NodeResourceUnion {
     NodeResourceUnion_LightFog lightfog;
@@ -29,6 +31,8 @@ struct NodeResourceUnion_LightFog {
 }
 ```
 
+This variant is used when `resource_id` is 0, or refers to a resource of type SPLINE, CAMERA, LIGHT, HFOG, COLLISIONVOL, or OMNI.
+
 ```C
 struct NodeResourceUnion_Path {
     int32_t datatype_id;
@@ -37,6 +41,8 @@ struct NodeResourceUnion_Path {
 }
 ```
 
+This variant is used when `resource_id` refers to a resource of type LOD or SKIN.
+
 ```C
 struct NodeResourceUnion_Data {
     int32_t datatype_id;
@@ -44,3 +50,6 @@ struct NodeResourceUnion_Data {
     int32_t subtype_id;
 }
 ```
+
+This variant is used when `resource_id` refers to a resource of type SURFACE, ROTSHAPE, MESH, or PARTICLES.
+`data_id` is often the hash of the string that `subtype_id` hashes, but with "_DATA" concatenated to the end; for example, if `subtype_id` is the hash of "GOOBUBBLEPOP", then `data_id` is the hash of "GOOBUBBLEPOP_DATA".
