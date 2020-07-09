@@ -82,7 +82,7 @@ struct Mat3x3 {
 
 ## Transformation header
 
-Many files contain a 96 byte header that consists of the following data:
+Many files contain a 100 byte header that consists of the following data:
 
 ```C
 struct TransformationHeader{
