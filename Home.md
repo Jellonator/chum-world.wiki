@@ -8,28 +8,28 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 
 ## Pages for individual file formats
 
-| type | status | usage |
-|------|--------|-------|
-| ANIMATION                       |   Unsolved | Mesh/skin animations |
+|                           type |     status | usage |
+|--------------------------------|------------|-------|
+| ANIMATION                      |   Unsolved | Mesh/skin animations |
 | [BITMAP](./BITMAP)             |  Solvedish | Textures/bitmap data |
-| CAMERA                          |   Unsolved | Unknown but most likely related to cameras |
-| CAMERAZONE                      |   Unsolved | Unknown but most likely related to cameras |
-| COLLISIONVOL                    |   Unsolved | Unknown, but most likely related to collision shapes |
-| GAMEOBJ                         |   Unsolved | Unknown |
-| HFOG                            |   Unsolved | Unknown, but most likely related to fog |
+| CAMERA                         |   Unsolved | Unknown but most likely related to cameras |
+| CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
+| COLLISIONVOL                   |   Unsolved | Unknown, but most likely related to collision shapes |
+| GAMEOBJ                        |   Unsolved | Unknown |
+| HFOG                           |   Unsolved | Unknown, but most likely related to fog |
 | [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
-| LOD                             |   Unsolved | Unknown, but most likely means "Level of Detail" |
+| LOD                            |   Unsolved | Unknown, but most likely means "Level of Detail" |
 | [MATERIAL](./MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
 | [MATERIALANIM](./MATERIALANIM) | Structured | Contains information about animated materials. This allows for texture animations, such as flowing water. |
 | [MATERIALOBJ](./MATERIALOBJ)   |     Solved | A list of MATERIALANIM references. |
 | [MESH](./MESH)                 |   Readable | 3D mesh data |
-| NODE                            |   Unsolved | Node data, arranges game objects as some kind of node tree |
+| NODE                           |   Unsolved | Node data, arranges game objects as some kind of node tree |
 | [OCCLUDER](./OCCLUDER)         |    Partial | May be related to ambient occlusion or occlusion culling |
 | [OMNI](./OMNI)                 | Structured | light that emits in all directions |
-| PARTICLES                       |   Unsolved | Particle emitter data |
+| PARTICLES                      |   Unsolved | Particle emitter data |
 | [ROTSHAPE](./ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
-| RTC                             |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
-| [SKIN](./SKIN)                 |    Partial | Somehow related to MESH format |
+| RTC                            |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
+| [SKIN](./SKIN)                 |  tructured | Somehow related to MESH format |
 | [SOUND](./SOUND)               |   Readable |Sound effect data |
 | [SPLINE](./SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
 | [SURFACE](./SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
