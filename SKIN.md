@@ -35,13 +35,15 @@ struct SkinSection {
 
 ```C
 struct SkinSubsection {
-    uint16_t unknown; // Possibly relates to what kind of data is being applied to the mesh
+    uint16_t mesh_index;
     uint32_t num_entries1;
     SkinEntry entries1[num_entries1];
     uint32_t num_entries2;
     SkinEntry entries2[num_entries2];
 }
 ```
+
+`SkinSubsection.mesh_index` is an index into `Skin.mesh_ids`.
 
 ```C
 struct SkinEntry {
