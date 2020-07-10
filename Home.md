@@ -29,7 +29,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | PARTICLES                      |   Unsolved | Particle emitter data |
 | [ROTSHAPE](./ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
 | RTC                            |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
-| [SKIN](./SKIN)                 |  tructured | Somehow related to MESH format |
+| [SKIN](./SKIN)                 | Structured | Somehow related to MESH format |
 | [SOUND](./SOUND)               |   Readable |Sound effect data |
 | [SPLINE](./SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
 | [SURFACE](./SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
