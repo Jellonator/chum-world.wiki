@@ -2,6 +2,7 @@ Animations are often referred to by their assigned ID, which are defined in a C 
 Here is a list of all animation IDs and their enum name:
 
 | ID | Name |
+|---:|------|
 | 0 | anim_default |
 | 1 | anim_wait |
 | 2 | anim_anim_1 |
