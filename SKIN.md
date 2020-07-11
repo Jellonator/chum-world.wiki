@@ -23,6 +23,8 @@ struct Skin {
 
 Note that `Skin.tx.subtype` is always either 0 or 2. Subtype 0 always contains MESH id's in `Skin.mesh_ids`, but subtype 2 make contain MESH or SURFACE ids in `Skin.mesh_ids`.
 
+`Skin.num_unknown_entries` is always equivalent to `Skin.num_sections`
+
 ```C
 struct SkinSection {
     int32_t vertexgroup_id;
@@ -36,21 +38,32 @@ struct SkinSection {
 ```C
 struct SkinSubsection {
     uint16_t mesh_index;
-    uint32_t num_entries1;
-    SkinEntry entries1[num_entries1];
-    uint32_t num_entries2;
-    SkinEntry entries2[num_entries2];
+    uint32_t num_vertices;
+    SkinEntryVertex vertices[num_vertices];
+    uint32_t num_normals;
+    SkinEntryNormal normals[num_normals];
 }
 ```
 
 `SkinSubsection.mesh_index` is an index into `Skin.mesh_ids`.
 
 ```C
-struct SkinEntry {
-    uint32_t unknown_index;
+struct SkinEntryVertex {
+    uint32_t vertex_id;
     float unknown_value;
 }
 ```
+
+`SkinEntryVertex.vertex_id` is an index into MESH's `vertices` array. It is very likely that `SkinEntryVertex.unknown_value` is a weight value used for rigging.
+
+```C
+struct SkinEntryNormal {
+    uint32_t normal_id;
+    float unknown_value;
+}
+```
+
+`SkinEntryNormal.normal_id` is an index into MESH's `normals` array. It is very likely that `SkinEntryNormal.unknown_value` is a weight value used for rigging.
 
 ```C
 struct AnimEntry {
@@ -63,9 +76,13 @@ For more information on `AnimEntry.anim_symbol_enum`, see the [Animation Symbol 
 
 ```C
 struct UnknownEntry {
-    uint32_t num_a; // usually 1
-    uint32_t a[num_a];
-    uint32_t num_b; // usually 1
-    uint32_t b[num_b];
+    uint32_t num_vertices;
+    uint32_t vertices[num_vertices];
+    uint32_t num_normals;
+    uint32_t normals[num_vertices];
 }
 ```
+
+`UnknownEntry.num_vertices` is equivalent to the corresponding `SkinSection.num_sections`. The same applies to `UnknownEntry.num_normals`, which is also equivalent to `SkinSection.num_sections`.
+
+Each value in `UnknownEntry.vertices` is less than or equal to the corresponding `SkinSubsection.num_vertices`. Each value in `UnknownEntry.normals` is less than or equal to the corresponding `SkinSubsection.num_normals`.
