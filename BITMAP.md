@@ -120,7 +120,7 @@ struct Bitmap {
 }
 ```
 
-Each value in `data` is 24 bits and refers to a single pixel. The color components are laid out in `R,G,B` order.
+Each value in `data` is 24 bits and refers to a single pixel. The color components are laid out in `B, G, R` order.
 
 ## Pixel blocks
 
