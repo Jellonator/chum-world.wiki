@@ -14,7 +14,7 @@ struct Skin {
     // if has_anims is true:
     uint32_t num_anim_entries;
     AnimEntry anim_entries[num_anim_entries];
-    uint32_t zero2; // Always 0
+    uint32_t zero2; // Always 0, might be default animation?
     // end if
     uint32_t num_unknown_entries;
     UnknownEntry unknown_entries[num_unknown_entries];
