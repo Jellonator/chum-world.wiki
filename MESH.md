@@ -4,44 +4,11 @@ MESH files contain 3D model data. MESH files on all platforms contain vertex coo
 
 This file format typically ends in ".TMESH".
 
-## Basic types
-
-A 3d vector:
-
-```C
-struct Vector3 {
-    float x, y, z;
-};
-```
-
-A 2d vector:
-
-```C
-struct Vector2 {
-    float x, y;
-};
-```
-
-
-Notes that the Y-axis of the texture coordinates is flipped; (x=0, y=0) refers to the bottom-left corner, and (x=1, y=1) refers to the top-right corner.
-
-A struct that contains a texture coordinate ID and a normal vector ID:
-
-```C
-struct ElementData {
-    uint16_t texcoord_id;
-    uint16_t normal_id;
-};
-```
-
 ## The TMesh format
 
 ```C
 struct TMesh {
-    char unknown1[80]; // Header unknown
-    char junk[16]; // Confirmed junk data
-    uint16_t unknown2; // unknown value (always 6)
-    uint16_t padding_mult; // Used to calculate padding (always either 0 or 4)
+    TransformationHeader transform;
     uint32_t num_vertices; // Number of vertices
     Vector3 vertices[num_vertices]; // Vertex data
     uint32_t num_texcoords; // Number of texture coordinates (Always 0 on Playstation 2)
@@ -50,20 +17,50 @@ struct TMesh {
     Vector3 normals[num_normals]; // Normal data
     uint32_t num_strips; // Number of strips
     Strip strips[num_strips]; // Strip data (Note that they are not equally sized)
-    char unknown2[num_strips * padding_mult]; // Currently unknown, assumed to be padding. Could possibly be strip data.
+    char unknown2[num_strips * transform.subtype]; // Currently unknown, assumed to be padding. Could possibly be strip data.
     uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips on Gamecube, or 0 on Playstation2)
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
     uint32_t num_materials; // The number of materials that this mesh refers to
     uint32_t materials[num_materials]; // Material IDs; referred to by CRC32 hash of filename
     uint32_t unk_footer1_num;
-    char unk_footer1_data[16][unk_footer1_num]; // Unknown data; each element is 16 bytes
+    UnknownFooter1 unk_footer1_data[unk_footer1_num]; // Unknown data; each element is 16 bytes
     uint32_t unk_footer2_num;
-    char unk_footer2_data[80][unk_footer2_num]; // Unknown data; each element is 80 bytes
+    UnknownFooter2 unk_footer2_data[unk_footer2_num]; // Unknown data; each element is 80 bytes
     uint32_t unk_footer3_num;
-    char unk_footer3_data[36][unk_footer3_num]; // Unknown data; each element is 36 bytes
+    UnknownFooter3 unk_footer3_data[unk_footer3_num]; // Unknown data; each element is 36 bytes
     uint32_t unk_footer4_num; // Always 0 (until proven otherwise)
     uint32_t strip_order_num;
     uint32_t strip_order[strip_order_num]; // Order of triangle strips; unsure of purpose
+}
+```
+
+```C
+struct ElementData {
+    uint16_t texcoord_id;
+    uint16_t normal_id;
+};
+```
+
+```C
+struct UnknownFooter1 {
+    Vector3 unk1; // position?
+    float unk2; // radius? Always >= 0.0
+}
+```
+
+```C
+struct UnknownFooter2 {
+    Mat4x4 transform;
+    char junk[16];
+}
+```
+
+```C
+struct UnknownFooter3 {
+    float unk1[4]; // Unknown usage
+    Vector3 normal; // Length is always 1.0
+    uint32_t unk2; // Might be junk data
+    float  unk3; // radius? Always >= 0.0
 }
 ```
 
