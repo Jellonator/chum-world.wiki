@@ -17,7 +17,9 @@ struct TMesh {
     Vector3 normals[num_normals]; // Normal data
     uint32_t num_strips; // Number of strips
     Strip strips[num_strips]; // Strip data (Note that they are not equally sized)
-    char unknown2[num_strips * transform.subtype]; // Currently unknown, assumed to be padding. Could possibly be strip data.
+    // if `transform.subtype` is 4:
+    int32_t vertex_groups[num_strips]; // Vertex groups applied per-strip (face groups?)
+    // end if
     uint32_t num_stripdata; // Number of StripData elements (should be equal to num_strips on Gamecube, or 0 on Playstation2)
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
     uint32_t num_materials; // The number of materials that this mesh refers to
@@ -76,10 +78,12 @@ If `tri_order` is `1`, then the triangles would be drawn in the order `[(0, 3, 1
 struct Strip {
     uint32_t num_elements; // The number of vertices in this strip
     uint16_t vertex_id[num_elements]; // List of vertex IDs
-    uint32_t unknown; // Unknown, probably deals with material index
+    uint32_t material; // material index.
     uint32_t tri_order; // The order that the triangles will be built in (1 or 2)
 };
 ```
+
+If `TMesh.transform.subtype` is 0, `Strip.material` this is always less than `TMesh.num_materials`.
 
 ```C
 struct StripData {
