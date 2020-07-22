@@ -1,30 +1,72 @@
+Since this structure has a lot of optional structures, here is a special structure that will be used to simplify the structure:
 ```C
-struct Lod {
-    uint8_t has_section_unk1;
-    // if has_section_unk1 == 1:
-        float unk1[4];
-    // end if
-    uint8_t has_section_unk2;
-    // if has_section_unk2 == 1:
-        float unk2[4];
-    // end if
-    uint8_t has_section_unk3;
-    // if has_section_unk3 == 1:
-        float unk3[9];
-    // end if
-    uint8_t has_section_unk4;
-    // if has_section_unk4 == 1:
-        Mat4x4 unk4_transform;
-        char unk4_junk[16];
-    // end if
-    uint8_t has_section_unk5;
-    // if has_section_unk5 == 1:
-        // unknown
-    // end if
-    uint8_t has_section_unk6; // Always 0
-    uint8_t has_section_unk7;
-    // if has_section_unk7 == 1:
-        
+struct Optional<T> {
+    bool exists; // 1 byte
+    // if exists == 1:
+        T data;
     // end if
 }
 ```
+
+```C
+struct Lod {
+    TransformationHeader transform;
+    Optional<float[4]> unk1;
+    Optional<float[4]> unk2;
+    Optional<float[9]> unk3;
+    Optional<LodTransform> unk4;
+    Optional<float[4]> unk5;
+    Optional<?> unk6; // Always empty
+    Optional<LodTransform> unk7;
+    Optional<float[4]> unk8;
+    Optional<LodUnkStruct> unk9;
+    Optional<LodTransform> unk10;
+    Optional<float[4]> unk11;
+    Optional<?> unk12; // Always empty
+    Optional<?> unk13; // Always empty
+    Optional<float[4]> unk14;
+    Optional<LodUnkStruct> unk15;
+    Optional<float[4]> unk16;
+    Optional<float[4]> unk17;
+    float unk18[2];
+    uint16_t unk19; // Either 0 or 128
+    uint32_t num_skins; // Always 1
+    int32_t skin_ids[num_skins]; // SKIN ids
+    uint32_t num_anims;
+    LodAnimEntry anims[num_anims];
+    // if Lod.transform.subtype == 2:
+        uint32_t num_sounds;
+        LodSoundEntry sounds[num_sounds];
+    // end if
+}
+```
+
+```C
+struct LodTransform {
+    Mat4x4 transform;
+    char[16] junk;
+}
+```
+
+```C
+struct LodUnkStruct {
+    float unk1[4];
+    uint32_t unk2;
+}
+```
+
+```C
+struct LodAnimEntry {
+    uint32_t anim_symbol_enum;
+    int32_t animation_id; // ANIMATION ID
+}
+```
+
+```C
+struct LodSoundEntry {
+    uint32_t sound_symbol_enum;
+    int32_t sound_id; // SOUND ID
+}
+```
+
+For more information on `LodAnimEntry.anim_symbol_enum`, see the [Animation Symbol Enum page](https://github.com/Jellonator/chum-world/wiki/Animation-Symbol-Enum).
