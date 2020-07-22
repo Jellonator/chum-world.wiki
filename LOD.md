@@ -43,6 +43,10 @@ struct Lod {
 }
 ```
 
+`unk6, unk9, unk12, and unk13` are always empty. `unk16` always exists.
+`unk2`, `unk11`, and `unk17` only exist if `Lod.transform.subtype` is 2.
+`unk7` and `unk10` only exist if `Lod.transform.subtype` is 0.
+
 ```C
 struct LodTransform {
     Mat4x4 transform;
