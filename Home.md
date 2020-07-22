@@ -60,6 +60,8 @@ struct Vector3 {
 }
 ```
 
+3d vector
+
 ```C
 struct Vector2 {
     float x;
@@ -67,18 +69,34 @@ struct Vector2 {
 }
 ```
 
+2d vector
+
 ```C
 struct Mat4x4 {
     float transform[16];
 }
 ```
 
+3d transform
 
 ```C
 struct Mat3x3 {
     float transform[9];
 }
 ```
+
+2d transform
+
+```C
+struct Quaternion {
+    float w;
+    float x;
+    float y;
+    float z;
+}
+```
+
+3d rotation
 
 ## Transformation header
 
