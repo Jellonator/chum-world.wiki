@@ -18,7 +18,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | GAMEOBJ                        |   Unsolved | Unknown |
 | HFOG                           |   Unsolved | Unknown, but most likely related to fog |
 | [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
-| LOD                            |   Unsolved | Unknown, but most likely means "Level of Detail" |
+| [LOD](./LOD)                   | Structured | Unknown, but most likely means "Level of Detail" |
 | [MATERIAL](./MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
 | [MATERIALANIM](./MATERIALANIM) | Structured | Contains information about animated materials. This allows for texture animations, such as flowing water. |
 | [MATERIALOBJ](./MATERIALOBJ)   |     Solved | A list of MATERIALANIM references. |
