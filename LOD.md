@@ -21,7 +21,7 @@ struct Lod {
     Optional<?> unk6; // Always empty
     Optional<LodTransform> unk7;
     Optional<float[4]> unk8;
-    Optional<LodUnkStruct> unk9;
+    Optional<?> unk9; // Always empty
     Optional<LodTransform> unk10;
     Optional<float[4]> unk11;
     Optional<?> unk12; // Always empty
@@ -60,6 +60,8 @@ struct LodUnkStruct {
     uint32_t unk2;
 }
 ```
+
+If `Lod.transform.subtype` is 0, then `LodUnkStruct.unk2` is always `0xFFFFFFFF`. If `Lod.transform.subtype` is 2, then `LodUnkStruct.unk2` is always either 0 or 7.
 
 ```C
 struct LodAnimEntry {
