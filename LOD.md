@@ -8,6 +8,8 @@ struct Optional<T> {
 }
 ```
 
+If `Option.exists` is 0, then `sizeof(Optional<T>) == 1`. if `Option.exists` is 1, then `sizeof(Optional<T>) == 1 + sizeof(T)`.
+
 ```C
 struct Lod {
     TransformationHeader transform;
