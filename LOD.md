@@ -15,7 +15,7 @@ struct Lod {
     TransformationHeader transform;
     Optional<float[4]> unk1;
     Optional<float[4]> unk2;
-    Optional<float[9]> unk3;
+    Optional<float[9]> unk3; // unk3.data[7] is junk
     Optional<LodTransform> unk4;
     Optional<float[4]> unk5;
     Optional<?> unk6; // Always empty
