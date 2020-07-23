@@ -86,7 +86,8 @@ struct NodeDataMesh {
 struct NodeDataParticles {
     int32_t data_id;
     int32_t subtype_id;
-    // ...
+    float unk1[5];
+    uint16_t unk2;
 }
 ```
 
