@@ -64,9 +64,7 @@ struct NodeDataLod {
 
 ```C
 struct NodeDataSkin {
-    int32_t path_id;
-    int32_t subtype_id;
-    // ...
+    NodeLodSkel skeldata; // variant depends on data_type
 }
 ```
 
@@ -74,7 +72,18 @@ struct NodeDataSkin {
 struct NodeDataSurface {
     int32_t data_id;
     int32_t subtype_id;
-    float data[8]; // Always {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0}
+    uint32_t unk0; // Usually either 0 or 8
+    float data[5]; // Always {0.0, 0.0, 0.0, 1.0}
+    uint32_t num_unk1;
+    NodeDataSurfaceUnk unk1[num_unk1];
+    uint32_t num_unk2; // Always 0
+    uint32_t unk3;
+}
+```
+
+```C
+struct NodeDataSurfaceUnk {
+    char unk[104];
 }
 ```
 
@@ -198,7 +207,7 @@ struct NodeLodSkel_Unk {
 
 ```C
 struct NodeLodSkelUnk7_Part1 {
-    int32_t datatype_id; // Always "MESHDATA"
+    int32_t datatype_id; // Generally  either"MESHDATA" or "SURFACEDATAS"
     NodeDataUnion data; // Depends on datatype_id
 }
 ```
