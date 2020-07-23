@@ -50,6 +50,7 @@ struct NodeDataLod {
     uint32_t num_unk2; // Always 1
     int32_t data_type; // Either "MESHDATA" or "SKEL"
     NodeLodUnion data; // variant depends on data_type
+    char unk1[100]; // I'll look through this later
     int32_t node_id; // NODE reference, usually to parent
     int32_t light1_id; // LIGHT reference
     int32_t light2_id; // LIGHT reference, usually equal to light1_id
@@ -117,8 +118,8 @@ union NodeLodUnion {
 struct NodeLodMeshData {
     int32_t data_id;
     int32_t subtype_id;
-    float data[5]; // Always {0.0, 0.0, 0.0, 0.0, 1.0}
-    char unk1[100]; // I'll look through this later
+    uint32_t unknown;
+    float data[4]; // Always {0.0, 0.0, 0.0, 1.0}
 }
 ```
 
@@ -129,6 +130,18 @@ struct NodeLodSkel {
     float unk1[5];
     uint32_t num_unk2;
     NodeLodSkelUnk2 unk2[num_unk2];
+    int32_t unk3_id;
+    uint32_t num_materials;
+    NodeLodSkel_Material materials[num_materials];
+    uint32_t num_unk4;
+    NodeLodSkel_Unk unk4[num_unk4];
+    uint32_t num_unk5;
+    NodeLodSkel_Unk unk5[num_unk5];
+    uint32_t num_unk6;
+    NodeLodSkel_Unk unk6[num_unk6];
+    uint32_t num_unk7;
+    NodeLodSkelUnk7_Part1 unk7[num_unk7];
+    NodeLodSkelUnk7_Part2 unk7[num_unk7];
 }
 ```
 
@@ -137,6 +150,8 @@ struct NodeLodSkelUnk2 {
     int32_t unk_ids[5]; // IDs of some kind
     int32_t extra_data_id; // If non-zero, then this structure includes extra data.
     // if extra_data_id != 0:
+    NodeLodSkelUnk2ExtraDataUnion extra_data;
+    // end if
     Vector3 local_translation;
     char junk[4];
     Quaternion local_rotation;
@@ -162,6 +177,40 @@ struct NodeLodSkelUnk2ExtraData_UserDefine {
     char usedefine[length];
 }
 ```
+
+
+```C
+struct NodeLodSkel_Material {
+    int32_t filetype_id; // Same as in archive; always "MATERIAL" here.
+    int32_t filename_id; // Same as in archive
+    int32_t subtype_id; // Same as in archive
+    Material material;
+}
+```
+
+```C
+struct NodeLodSkel_Unk {
+    float unk1[4];
+    int32_t unk2_id; // ID
+    int32_t unk3_id; // ID
+}
+```
+
+```C
+struct NodeLodSkelUnk7_Part1 {
+    int32_t datatype_id; // Always "MESHDATA"
+    NodeDataUnion data; // Depends on datatype_id
+}
+```
+
+```C
+struct NodeLodSkelUnk7_Part2 {
+    uint32_t num_ids;
+    int32_t ids[num_ids];
+}
+```
+
+See: [https://github.com/Jellonator/chum-world/wiki/MATERIAL](https://github.com/Jellonator/chum-world/wiki/MATERIAL)
 
 ## General substructure info
 
