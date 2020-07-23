@@ -9,9 +9,9 @@ struct Node {
     # if datatype_id != 0:
         NodeDataUnion node_data; // Structure depends on datatype_id; has variable size
     #
-    int32_t light_id; // LIGHT file
-    int32_t hfog_id; // HFOG file
-    uint32_t userdefine_id; // USERDEFINE file
+    int32_t light_id; // LIGHT file, may be 0
+    int32_t hfog_id; // HFOG file, may be 0
+    uint32_t userdefine_id; // USERDEFINE file, may be 0
     float floatv1[9]; // Unknown usage, related to transforms somehow
     float floatv2[9]; // Unknown usage, related to transforms somehow
     Mat4x4 local_transform;
