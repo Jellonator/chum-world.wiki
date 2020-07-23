@@ -45,7 +45,10 @@ union NodeDataUnion {
 struct NodeDataLod {
     int32_t path_id;
     int32_t subtype_id;
-    // ...
+    float unk1[5];
+    uint32_t num_unk2; // Always 1
+    int32_t data_type; // Either "MESHDATA" or "SKEL"
+    NodeLodUnion data; // variant depends on data_type
 }
 ```
 
@@ -90,6 +93,37 @@ struct NodeDataParticles {
     int32_t subtype_id;
     float unk1[5];
     uint16_t unk2;
+}
+```
+
+## Lod data structure
+
+```C
+union NodeLodUnion {
+   NodeLodMeshData meshdata;
+   NodeLodSkel skeldata;
+}
+```
+
+```C
+struct NodeLodMeshData {
+    int32_t data_id;
+    int32_t subtype_id;
+    float data[5]; // Always {0.0, 0.0, 0.0, 0.0, 1.0}
+    char unk1[100]; // I'll look through this later
+    int32_t node_id; // NODE reference, usually to parent
+    int32_t light1_id; // LIGHT reference
+    int32_t light2_id; // LIGHT reference, usually equal to light1_id
+    uint32_t num_nodes; // Usually 1
+    int32_t nodes[num_nodes]; // NODE reference(s)
+    uint32_t num_unk2;
+    uint32_t unk2[num_unk2];
+}
+```
+
+```C
+struct NodeLodSkel {
+    // ...
 }
 ```
 
