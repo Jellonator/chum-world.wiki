@@ -23,6 +23,7 @@ struct Node {
     float unk1[2];
     uint32_t unk2[8];
     float unk3[4];
+    uint16_t unk4[2];
     Mat4x4 global_transform;
     Mat4x4 global_transform_inverse;
 }
@@ -49,6 +50,13 @@ struct NodeDataLod {
     uint32_t num_unk2; // Always 1
     int32_t data_type; // Either "MESHDATA" or "SKEL"
     NodeLodUnion data; // variant depends on data_type
+    int32_t node_id; // NODE reference, usually to parent
+    int32_t light1_id; // LIGHT reference
+    int32_t light2_id; // LIGHT reference, usually equal to light1_id
+    uint32_t num_nodes; // Usually 1
+    int32_t nodes[num_nodes]; // NODE reference(s)
+    uint32_t num_unk3;
+    uint32_t unk3[num_unk3];
 }
 ```
 
@@ -111,19 +119,47 @@ struct NodeLodMeshData {
     int32_t subtype_id;
     float data[5]; // Always {0.0, 0.0, 0.0, 0.0, 1.0}
     char unk1[100]; // I'll look through this later
-    int32_t node_id; // NODE reference, usually to parent
-    int32_t light1_id; // LIGHT reference
-    int32_t light2_id; // LIGHT reference, usually equal to light1_id
-    uint32_t num_nodes; // Usually 1
-    int32_t nodes[num_nodes]; // NODE reference(s)
-    uint32_t num_unk2;
-    uint32_t unk2[num_unk2];
 }
 ```
 
 ```C
 struct NodeLodSkel {
-    // ...
+    int32_t path_id;
+    int32_t subtype_id;
+    float unk1[5];
+    uint32_t num_unk2;
+    NodeLodSkelUnk2 unk2[num_unk2];
+}
+```
+
+```C
+struct NodeLodSkelUnk2 {
+    int32_t unk_ids[5]; // IDs of some kind
+    int32_t extra_data_id; // If non-zero, then this structure includes extra data.
+    // if extra_data_id != 0:
+    Vector3 local_translation;
+    char junk[4];
+    Quaternion local_rotation;
+    Vector3 local_scale;
+    float floatv1[9]; // Somehow related to transform
+    float floatv2[9]; // Somehow related to transform
+    Mat4x4 tx1;
+    Mat4x4 tx2;
+}
+```
+
+```C
+union NodeLodSkelUnk2ExtraDataUnion {
+    NodeLodSkelUnk2ExtraData_UserDefine userdefine;
+}
+```
+
+```C
+struct NodeLodSkelUnk2ExtraData_UserDefine {
+    int32_t userdefine_type; // Usually SKELDEFINE
+    int32_t userdefine_type; // Usually SKELDEFINE
+    uint32_t length;
+    char usedefine[length];
 }
 ```
 
