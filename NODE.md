@@ -70,7 +70,9 @@ struct NodeDataSurface {
 struct NodeDataRotshape {
     int32_t data_id;
     int32_t subtype_id;
-    // ...
+    uint32_t unk1[6]; // Always {0, 0, 0, 0, 0, 1}
+    uint16_t unk2; // Always 0
+    char junk[28]; // first byte might not be junk? idk, this one is weird
 }
 ```
 
