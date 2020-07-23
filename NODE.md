@@ -62,7 +62,7 @@ struct NodeDataSkin {
 struct NodeDataSurface {
     int32_t data_id;
     int32_t subtype_id;
-    // ...
+    float data[8]; // Always {0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0}
 }
 ```
 
