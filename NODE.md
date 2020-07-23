@@ -6,9 +6,9 @@ struct Node {
     int32_t unknown_node_ids[3];
     int32_t resource_id; // Depends on what this node is for; lighting nodes tend to use LIGHT files, particle nodes tend to use PARTICLE files, etc.
     int32_t datatype_id; // Data type (see table below)
-    # if datatype_id != 0:
+    // if datatype_id != 0:
         NodeDataUnion node_data; // Structure depends on datatype_id; has variable size
-    #
+    //
     int32_t light_id; // LIGHT file, may be 0
     int32_t hfog_id; // HFOG file, may be 0
     uint32_t userdefine_id; // USERDEFINE file, may be 0
@@ -78,7 +78,7 @@ struct NodeDataRotshape {
 struct NodeDataMesh {
     int32_t data_id;
     int32_t subtype_id;
-    // ...
+    float data[5]; // Always {0.0, 0.0, 0.0, 0.0, 1.0}
 }
 ```
 
