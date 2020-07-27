@@ -49,7 +49,7 @@ struct NodeDataLod {
     float unk1[5];
     uint32_t num_unk2; // Always 1
     int32_t data_type; // Either "MESHDATA" or "SKEL"
-    NodeLodUnion data; // variant depends on data_type
+    NodeDataUnion data; // variant depends on data_type
     char unk1[100]; // I'll look through this later
     int32_t node_id; // NODE reference, usually to parent
     int32_t light1_id; // LIGHT reference
@@ -64,7 +64,23 @@ struct NodeDataLod {
 
 ```C
 struct NodeDataSkin {
-    NodeLodSkel skeldata; // variant depends on data_type
+    int32_t path_id;
+    int32_t subtype_id;
+    float unk1[5];
+    uint32_t num_unk2;
+    NodeLodSkelUnk2 unk2[num_unk2];
+    int32_t unk3_id;
+    uint32_t num_materials;
+    NodeLodSkel_Material materials[num_materials];
+    uint32_t num_unk4;
+    NodeLodSkel_Unk unk4[num_unk4];
+    uint32_t num_unk5;
+    NodeLodSkel_Unk unk5[num_unk5];
+    uint32_t num_unk6;
+    NodeLodSkel_Unk unk6[num_unk6];
+    uint32_t num_unk7;
+    NodeLodSkelUnk7_Part1 unk7[num_unk7];
+    NodeLodSkelUnk7_Part2 unk7[num_unk7];
 }
 ```
 
@@ -117,40 +133,11 @@ struct NodeDataParticles {
 ## Lod data structure
 
 ```C
-union NodeLodUnion {
-   NodeLodMeshData meshdata;
-   NodeLodSkel skeldata;
-}
-```
-
-```C
 struct NodeLodMeshData {
     int32_t data_id;
     int32_t subtype_id;
     uint32_t unknown;
     float data[4]; // Always {0.0, 0.0, 0.0, 1.0}
-}
-```
-
-```C
-struct NodeLodSkel {
-    int32_t path_id;
-    int32_t subtype_id;
-    float unk1[5];
-    uint32_t num_unk2;
-    NodeLodSkelUnk2 unk2[num_unk2];
-    int32_t unk3_id;
-    uint32_t num_materials;
-    NodeLodSkel_Material materials[num_materials];
-    uint32_t num_unk4;
-    NodeLodSkel_Unk unk4[num_unk4];
-    uint32_t num_unk5;
-    NodeLodSkel_Unk unk5[num_unk5];
-    uint32_t num_unk6;
-    NodeLodSkel_Unk unk6[num_unk6];
-    uint32_t num_unk7;
-    NodeLodSkelUnk7_Part1 unk7[num_unk7];
-    NodeLodSkelUnk7_Part2 unk7[num_unk7];
 }
 ```
 
