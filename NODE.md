@@ -50,7 +50,7 @@ struct NodeDataLod {
     uint32_t num_unk2; // Always 1
     int32_t data_type; // Either "MESHDATA" or "SKEL"
     NodeDataUnion data; // variant depends on data_type
-    char unk1[100]; // I'll look through this later
+    char unk2[100]; // I'll look through this later
     int32_t node_id; // NODE reference, usually to parent
     int32_t light1_id; // LIGHT reference
     int32_t light2_id; // LIGHT reference, usually equal to light1_id
@@ -88,7 +88,6 @@ struct NodeDataSkin {
 struct NodeDataSurface {
     int32_t data_id;
     int32_t subtype_id;
-    uint32_t unk0; // Usually either 0 or 8
     float data[5]; // Always {0.0, 0.0, 0.0, 1.0}
     uint32_t num_unk1;
     NodeDataSurfaceUnk unk1[num_unk1];
@@ -131,15 +130,6 @@ struct NodeDataParticles {
 ```
 
 ## Lod data structure
-
-```C
-struct NodeLodMeshData {
-    int32_t data_id;
-    int32_t subtype_id;
-    uint32_t unknown;
-    float data[4]; // Always {0.0, 0.0, 0.0, 1.0}
-}
-```
 
 ```C
 struct NodeLodSkelUnk2 {
