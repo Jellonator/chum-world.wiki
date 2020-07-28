@@ -14,7 +14,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [BITMAP](./BITMAP)             |  Solvedish | Textures/bitmap data |
 | CAMERA                         |   Unsolved | Unknown but most likely related to cameras |
 | CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
-| COLLISIONVOL                   |   Unsolved | Unknown, but most likely related to collision shapes |
+| [COLLISIONVOL](./COLLISIONVOL) |   Unsolved | Unknown, but most likely related to collision shapes |
 | GAMEOBJ                        |   Unsolved | Unknown |
 | HFOG                           |   Unsolved | Unknown, but most likely related to fog |
 | [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
