@@ -14,7 +14,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [BITMAP](./BITMAP)             |  Solvedish | Textures/bitmap data |
 | CAMERA                         |   Unsolved | Unknown but most likely related to cameras |
 | CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
-| [COLLISIONVOL](./COLLISIONVOL) |   Unsolved | Unknown, but most likely related to collision shapes |
+| [COLLISIONVOL](./COLLISIONVOL) | Structured | Invisible, rectangular triggers, e.g. warps to other levels or checkpoints. |
 | GAMEOBJ                        |   Unsolved | Unknown |
 | HFOG                           |   Unsolved | Unknown, but most likely related to fog |
 | [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
@@ -29,8 +29,8 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | PARTICLES                      |   Unsolved | Particle emitter data |
 | [ROTSHAPE](./ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
 | RTC                            |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
-| [SKIN](./SKIN)                 | Structured | Somehow related to MESH format |
-| [SOUND](./SOUND)               |   Readable |Sound effect data |
+| [SKIN](./SKIN)                 |   Readable | Stores skinning formation about models (vertex groups) |
+| [SOUND](./SOUND)               |   Readable | Sound effect data |
 | [SPLINE](./SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
 | [SURFACE](./SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](./TXT)                   |     Solved | Text files, translation data, and compiled Python scripts. |
