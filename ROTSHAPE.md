@@ -6,11 +6,7 @@ Rotshapes are used for objects that always face the camera, such as the collecti
 
 ```C
 struct RotShape {
-    float unknown[4];
-    Mat4x4 transform;
-    char junk[16];
-    uint16_t unknown2; // Always 4
-    uint16_t unknown3; // Always 0
+    TransformationHeader transform;
     uint32_t unknown4; // Always 1, might correlate with number of 'unknown5'?
     Vector3 unknown5;
     uint32_t unknown6; // Always 1, might correlate with number of 'unknown7'?
