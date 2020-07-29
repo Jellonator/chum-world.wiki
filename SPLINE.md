@@ -6,11 +6,7 @@ SPLINE files represent a 3D curve built from B-Splines.
 
 ```c
 struct Spline {
-    float unknown[4]; // Somehow related to transforms
-    float transform[16]; // 4x4 transformation matrix
-    char junk[16];
-    uint16_t unknown2; // Always 2
-    uint16_t unknown3; // Always either 56, 184, 312, or 440. Has no effect on format.
+    TransformationHeader transform; // Subtype is 56, 184, 312, or 440; no effect on format
     uint32_t num_vertices;
     Vector3 vertices[num_vertices];
     uint32_t num_sections;
