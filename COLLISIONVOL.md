@@ -8,12 +8,12 @@ struct CollisionVol {
     uint32_t unk3;
     int32_t node_ids[10];
     float unk4[10];
-    uint32_t num_unk4;
-    int32_t unk4[num_unk4]; // Some kind of trigger ID? e.g. LVL_BBEX_KFR65
+    uint32_t num_unk5;
+    int32_t unk5[num_unk5]; // Some kind of trigger ID? e.g. LVL_BBEX_KFR65
     uint32_t num_bitmaps;
     int32_t bitmaps[num_bitmaps]; // Why????
     int32_t volume_type; // See Volume Types sectinon
-    uint32_t unk5; // Always 0
+    uint32_t unk6; // Always 0
 }
 ```
 
