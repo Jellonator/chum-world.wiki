@@ -1,7 +1,7 @@
 ```C
 struct CollisionVol {
     TransformationHeader theader;
-    uint16_t unk1; // Always 1
+    uint32_t unk1; // Always 1
     Mat4x4 local_transform;
     Mat4x4 local_transform_inv;
     uint32_t unk2;
