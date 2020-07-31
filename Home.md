@@ -22,7 +22,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | [MATERIAL](./MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
 | [MATERIALANIM](./MATERIALANIM) | Structured | Contains information about animated materials. This allows for texture animations, such as flowing water. |
 | [MATERIALOBJ](./MATERIALOBJ)   |     Solved | A list of MATERIALANIM references. |
-| [MESH](./MESH)                 |   Readable | 3D mesh data |
+| [MESH](./MESH)                 |     Solved | 3D mesh data |
 | [NODE](./NODE)                 | Structured | Node data, arranges game objects as some kind of node tree |
 | [OCCLUDER](./OCCLUDER)         |    Partial | May be related to ambient occlusion or occlusion culling |
 | [OMNI](./OMNI)                 | Structured | light that emits in all directions |
