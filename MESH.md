@@ -24,13 +24,13 @@ struct TMesh {
     StripData stripdata[num_stripdata]; // StripData (Note that they are not equally sized)
     uint32_t num_materials; // The number of materials that this mesh refers to
     uint32_t materials[num_materials]; // Material IDs; referred to by CRC32 hash of filename
-    uint32_t unk_footer1_num;
-    UnknownFooter1 unk_footer1_data[unk_footer1_num]; // Unknown data; each element is 16 bytes
-    uint32_t unk_footer2_num;
-    UnknownFooter2 unk_footer2_data[unk_footer2_num]; // Unknown data; each element is 80 bytes
-    uint32_t unk_footer3_num;
-    UnknownFooter3 unk_footer3_data[unk_footer3_num]; // Unknown data; each element is 36 bytes
-    uint32_t unk_footer4_num; // Always 0 (until proven otherwise)
+    uint32_t num_sphere_shapes;
+    MeshSphere sphere_shapes[sphere_shapes]; // Unknown data; each element is 16 bytes
+    uint32_t num_cuboid_shapes;
+    MeshCuboid cuboid_shapes[num_cuboid_shapes]; // Unknown data; each element is 80 bytes
+    uint32_t num_cylinder_shapes;
+    MeshCylinder cylinder_shapes[num_cylinder_shapes]; // Unknown data; each element is 36 bytes
+    uint32_t unk_footer4_num; // Always 0 (until proven otherwise); might be another shape type?
     uint32_t strip_order_num;
     uint32_t strip_order[strip_order_num]; // Order of triangle strips; unsure of purpose
 }
@@ -43,30 +43,39 @@ struct ElementData {
 };
 ```
 
+## Collision data
+
+If `Mesh.transform.subtype` is 4, then `num_cuboid_shapes`, `num_sphere_shapes`, and `num_cylinder_shapes` will be 0. My assumption is that a subtype of 4 indicates that the mesh will generate a convex hull from the mesh's vertices.
+
 ```C
-struct UnknownFooter1 {
-    Vector3 unk1; // position?
-    float unk2; // radius? Always >= 0.0
+struct MeshSphere {
+    Vector3 center;
+    float radius;
 }
 ```
 
+A spherical collision shape. 
+
 ```C
-struct UnknownFooter2 {
+struct MeshCuboid {
     Mat4x4 transform;
     char junk[16];
 }
 ```
 
+A cuboid collision shape. The base cuboid is a rectangular prism with the extents `{-1, 0, -1}` to `{1, 1, 1}`, and `MeshCuboid.transform` transforms this cuboid accordingly.
+
 ```C
-struct UnknownFooter3 {
-    float unk1[4]; // Unknown usage
-    Vector3 normal; // Length is always 1.0
-    uint32_t unk2; // Might be junk data
-    float  unk3; // radius? Always >= 0.0
+struct MeshCylinder {
+    Vector3 position;
+    float height;
+    Vector3 normal;
+    char junk[4];
+    float radius;
 }
 ```
 
-As you can see, there is a lot of unknown data. However, enough is known to be able to rip models.
+A cylindrical collision shape. The cylinder has its base position at `MeshCylinder.position`, and extends towards the direction specified by `MeshCylinder.normal`.
 
 ## Strip data
 
