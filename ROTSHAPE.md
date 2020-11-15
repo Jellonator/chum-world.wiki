@@ -8,7 +8,7 @@ Rotshapes are used for objects that always face the camera, such as the collecti
 struct RotShape {
     TransformationHeader transform;
     uint32_t unknown4; // Always 1, might correlate with number of 'unknown5'?
-    Vector3 unknown5;
+    Vector3 offset; // position. Don't know if it rotates billboard origin
     uint32_t unknown6; // Always 1, might correlate with number of 'unknown7'?
     float uknown7; // Always 0.0
     uint32_t unknown8; // Always 2, might correlate with number of 'size'?
