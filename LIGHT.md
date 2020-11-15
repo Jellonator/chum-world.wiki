@@ -1,10 +1,6 @@
 ```C
 struct Light {
-    float unknown[4];
-    Mat4x4 transform;
-    char junk[16];
-    uint16_t file_type; // Always 12 to represent LIGHT
-    uint16_t file_subtype; // Always 48
+    TransformationHeader header;
     float f0; // Range: [-0.3505, 1.0]
     float f1; // Range: [-0.7798, 0.9764]
     float f2; // Range: [-0.6302, 0.9968]
