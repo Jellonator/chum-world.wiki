@@ -13,7 +13,7 @@ There are 10 tracks that the MaterialAnimation structure keeps track of:
 | 3 | Stretch | Stretches/scales the texture |
 | 4 | Rotate | Rotates the texture |
 | 5 | Color | Changes the texture's color |
-| 6 | ? | Unknown |
+| 6 | Emission | Change's the texture's emission |
 | 7 | Alpha | Changes the texture's opacity |
 | 8 | ? | Unknown |
 | 9 | ? | Unknown |
@@ -62,9 +62,9 @@ struct MaterialAnimation {
     uint16_t color_interpolation; // Always 2
     uint32_t num_color_frames;
     ColorFrame color_frames[num_color_frames];
-    uint16_t unknown_interpolation; // Always 2
-    uint32_t num_unknown_frames;
-    UnknownFrame unknown_frames[num_unknown_frames];
+    uint16_t emission_interpolation; // Always 2
+    uint32_t num_emission_frames;
+    ColorFrame emission_frames[num_emission_frames];
     uint16_t alpha_interpolation; // Always 2
     uint32_t num_alpha_frames;
     AlphaFrame alpha_frames[num_alpha_frames];
@@ -144,19 +144,7 @@ struct ColorFrame {
 }
 ```
 
-Changes the color of the texture on the specified frame.
-
-### UnknownFrame
-
-```C
-struct UnknownFrame {
-    uint16_t frame;
-    uint16_t unknown;
-    float values[3]; // Unsure
-}
-```
-
-This value has three floats. The usage of these are unknown.
+Changes the color of the texture on the specified frame. Also used for emission.
 
 ### AlphaFrame
 
