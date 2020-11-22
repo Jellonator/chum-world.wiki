@@ -92,14 +92,14 @@ struct Mat3x3 {
 
 ```C
 struct Quaternion {
+    float i;
+    float j;
+    float k;
     float w;
-    float x;
-    float y;
-    float z;
 }
 ```
 
-3d rotation
+3d rotation stored as a normalized quaternion.
 
 ## Transformation header
 
