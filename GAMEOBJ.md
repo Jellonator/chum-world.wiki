@@ -9,10 +9,10 @@ GameObj is a list of objects that may be instanced, similar to prefabs in other 
 
 ```C
 struct Prefab {
-    int32_t asset_type; // typically NODE
-    int32_t subtype1;
-    int32_t subtype2;
-    Node node;
+    int32_t asset_type; // Always the hash of "NODE"
+    int32_t subtype1; // Assumedly the id by which this prefab is referred to?
+    int32_t subtype2; // Always equivalent to subtype1
+    Node node; // Actual Node data embedded into the prefab
 }
 ```
 
