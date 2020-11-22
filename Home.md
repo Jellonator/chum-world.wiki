@@ -77,7 +77,10 @@ struct Mat4x4 {
 }
 ```
 
-3d transform
+3d transform.
+Matrices are stored in row-major order.
+The translation is stored in `transform[12]`, `transform[13]`, `transform[14]`.
+`transform[3]`, `transform[7]`, and `transform[11]` are typically 0.0 and `transform[15]` is typically 1.0.
 
 ```C
 struct Mat3x3 {
