@@ -1,18 +1,19 @@
 ```C
 struct GameObj {
-    uint32_t num_objects;
-    GameObjInstance objects[num_objects];
+    uint32_t num_prefabs;
+    Prefab prefabs[num_prefabs];
 }
 ```
 
+GameObj is a list of objects that may be instanced, similar to prefabs in other game engines like Unity.
+
 ```C
-struct GameObjInstance {
-    int32_t type_id;
-    int32_t subtype_ids[2];
-    uint32_t unknown1[4]; // Usually {0, 0, 0, 0}
-    int32_t file_id; // Usually either TLOD or PARTICLE files
-    uint32_t unknown2[2];
-    int32_t subtype_id2;
-    //...
+struct Prefab {
+    int32_t asset_type; // typically NODE
+    int32_t subtype1;
+    int32_t subtype2;
+    Node node;
 }
 ```
+
+A single prefab. Typically contains NODE data.
