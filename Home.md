@@ -139,7 +139,7 @@ These are the file types that contain this structure:
 
 The purpose of the `type` value is so that objects know how to interpret the file when they are loaded; for example, an object may load a LIGHT or an OMNI light in the same location, and the `type` byte lets the object know how to treat this file.
 
-The purpose of the `subtype` value is unknown.
+The purpose of the `subtype` value is unknown. It seems to be some kind of flag value.
 
 ## Other information
 
