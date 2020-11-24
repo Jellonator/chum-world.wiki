@@ -30,7 +30,7 @@ nodes is the observed number of nodes (`node_ids`) used by each type.
 
 |     ID hash |                    Name | Count | Bitmaps  |    unk5 |   nodes |
 |------------:|------------------------:|----:|:-----------|:--------|:--------|
-|           0 |                      "" | 88  | 0, 9       | 0-13    | 0       |
+|           0 |                         | 88  | 0, 9       | 0-13    | 0       |
 |    74554739 |    VOLUME_CHANGECOSTUME | 21  | 0          | 0       | 0, 2    |
 |   397848884 |      VOLUME_SPRINGBOARD | 18  | 0          | 1       | 0       |
 |  1547744879 |         VOLUME_TELEPORT | 142 | 0          | 0       | 0-3     |
@@ -45,13 +45,11 @@ nodes is the observed number of nodes (`node_ids`) used by each type.
 |  -154351947 |       VOLUME_CHECKPOINT | 57  | 0, 1       | 0       | 2       |
 |  -139769682 |           VOLUME_CANNON | 15  | 0          | 0, 1    | 2       |
 
-\* Based on observed values in ROTFD
-
 ## Volume Types (Jimmy)
 
 |     ID hash |                    Name | Count | Bitmaps  |    unk5 |   nodes |
 |------------:|------------------------:|----:|:-----------|:--------|:--------|
-|           0 |                       0 | 140 | 0, 1, 2, 9 | 0-13    | 0-2     |
+|           0 |                         | 140 | 0, 1, 2, 9 | 0-13    | 0-2     |
 |    74554739 |    VOLUME_CHANGECOSTUME | 4   | 0          | 0       | 0       |
 |   277469731 |           PHOTOBOOTHVOL | 1   | 1          | 2       | 1       |
 |   397848884 |      VOLUME_SPRINGBOARD | 1   | 0          | 0       | 0       |
@@ -89,3 +87,6 @@ nodes is the observed number of nodes (`node_ids`) used by each type.
 |  -139769682 |           VOLUME_CANNON | 1   | 0          | 0       | 2       |
 |   -91323204 |         ROCKRESETVOLUME | 3   | 0          | 0       | 3       |
 |   -51248354 |       WORMCAMERAMANAGER | 1   | 0          | 0       | 3       |
+
+
+\* Based on observed values in ROTFD
