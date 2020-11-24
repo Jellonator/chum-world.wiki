@@ -25,10 +25,10 @@ Name is the name of the volume type from the NGC name table.
 ID hash is the hash of the name.
 Count is the number of observed volumes between both ROTFD and Jimmy.
 Bitmaps is the observed number of bitmaps used by each type.
-unk4 is the observed number of unk4 entries used by each type.
+unk4 is the observed number of unk5 entries used by each type.
 nodes is the observed number of nodes (`node_ids`) used by each type.
 
-|     ID hash |                    Name | Count | Bitmaps  |    unk4 |   nodes |
+|     ID hash |                    Name | Count | Bitmaps  |    unk5 |   nodes |
 |------------:|------------------------:|----:|:-----------|:--------|:--------|
 |           0 |                       0 | 140 | 0, 1, 2, 9 | 0-13    | 0-2     |
 |    74554739 |    VOLUME_CHANGECOSTUME | 25  | 0          | 0       | 0, 2    |
