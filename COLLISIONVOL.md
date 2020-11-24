@@ -19,7 +19,7 @@ struct CollisionVol {
 
 `CollisionVol.node_ids` is treated as a sequential array of up to 10 different node IDs.
 
-## Volume Types
+## Volume Types (ROTFD)
 
 Name is the name of the volume type from the NGC name table.
 ID hash is the hash of the name.
@@ -30,10 +30,31 @@ nodes is the observed number of nodes (`node_ids`) used by each type.
 
 |     ID hash |                    Name | Count | Bitmaps  |    unk5 |   nodes |
 |------------:|------------------------:|----:|:-----------|:--------|:--------|
+|           0 |                      "" | 88  | 0, 9       | 0-13    | 0       |
+|    74554739 |    VOLUME_CHANGECOSTUME | 21  | 0          | 0       | 0, 2    |
+|   397848884 |      VOLUME_SPRINGBOARD | 18  | 0          | 1       | 0       |
+|  1547744879 |         VOLUME_TELEPORT | 142 | 0          | 0       | 0-3     |
+|  1966441230 |     VOLUME_CHECKLIST_IN | 5   | 0          | 0       | 1, 2, 4 |
+|  2021227755 |     VOLUME_CONTAINER_IN | 1   | 0          | 0       | 9       |
+| -1673415412 | VOLUME_CAMERAPLAYERSTOP | 5   | 0, 1       | 1, 3    | 0, 2    |
+| -1593503725 |           VOLUME_SCRIPT | 18  | 0, 1       | 0, 1, 4 | 0-2     |
+| -1374832904 |            VOLUME_FORCE | 24  | 0          | 0, 1, 5 | 0       |
+|  -899845389 |    VOLUME_CARRYINANDOUT | 1   | 0          | 0       | 0       |
+|  -765585319 |                  PUZZLE | 7   | 0          | 0       | 9       |
+|  -764248191 |         VOLUME_MAINMENU | 4   | 1          | 1       | 0       |
+|  -154351947 |       VOLUME_CHECKPOINT | 57  | 0, 1       | 0       | 2       |
+|  -139769682 |           VOLUME_CANNON | 15  | 0          | 0, 1    | 2       |
+
+\* Based on observed values in ROTFD
+
+## Volume Types (Jimmy)
+
+|     ID hash |                    Name | Count | Bitmaps  |    unk5 |   nodes |
+|------------:|------------------------:|----:|:-----------|:--------|:--------|
 |           0 |                       0 | 140 | 0, 1, 2, 9 | 0-13    | 0-2     |
-|    74554739 |    VOLUME_CHANGECOSTUME | 25  | 0          | 0       | 0, 2    |
+|    74554739 |    VOLUME_CHANGECOSTUME | 4   | 0          | 0       | 0       |
 |   277469731 |           PHOTOBOOTHVOL | 1   | 1          | 2       | 1       |
-|   397848884 |      VOLUME_SPRINGBOARD | 19  | 0          | 0, 1    | 0       |
+|   397848884 |      VOLUME_SPRINGBOARD | 1   | 0          | 0       | 0       |
 |   540333511 |       EGGGENTOPOFPILLAR | 3   | 0          | 0       | 2       |
 |   661928714 |         ASTEROIDGAMEVOL | 1   | 0          | 0       | 2       |
 |   669819658 |       CRTCPLAYNOWVOLUME | 1   | 0          | 1       | 0       |
@@ -45,36 +66,26 @@ nodes is the observed number of nodes (`node_ids`) used by each type.
 |  1195075971 |               DAMAGEVOL | 4   | 0          | 0       | 0       |
 |  1351064596 |     GENERICIN_OUTVOLUME | 2   | 0          | 0       | 0       |
 |  1358787463 |            CONDITIONMGR | 27  | 0          | 0, 1, 3 | 0-8     |
-|  1547744879 |         VOLUME_TELEPORT | 193 | 0          | 0, 1    | 0-3     |
+|  1547744879 |         VOLUME_TELEPORT | 51  | 0          | 0, 1    | 0-3     |
 |  1634157588 |        CHKPTVOLUMEAGENT | 68  | 0          | 0, 1    | 2-4     |
 |  1635221070 |           ROCKETGAMEVOL | 1   | 0          | 0       | 2       |
 |  1793095172 |            VOLRTCINGAME | 1   | 0          | 0       | 1       |
 |  1850523672 |       GODDARDHEADVOLUME | 19  | 0          | 0       | 0, 1    |
 |  1934309992 |           GAMEOBJVOLUME | 1   | 0          | 0       | 1       |
-|  1966441230 |     VOLUME_CHECKLIST_IN | 5   | 0          | 0       | 1, 2, 4 |
-|  2021227755 |     VOLUME_CONTAINER_IN | 1   | 0          | 0       | 9       |
 |  2074539894 |        PROGRAMMERVOLUME | 6   | 1, 3       | 0       | 0, 6    |
 | -2067115505 |         EGGGENERATORVOL | 1   | 0          | 0       | 10      |
 | -1851054760 |    MATERIALANIMATIONVOL | 1   | 1          | 0       | 1       |
 | -1773901220 |        FRONTENDCAMERA2D | 7   | 0          | 0       | 2, 3, 5 |
 | -1684167314 |          PARTICLEVOLUME | 3   | 0          | 0       | 3, 9    |
-| -1673415412 | VOLUME_CAMERAPLAYERSTOP | 5   | 0, 1       | 1, 3    | 0, 2    |
-| -1593503725 |           VOLUME_SCRIPT | 18  | 0, 1       | 0, 1, 4 | 0-2     |
 | -1522579794 |         GOTOLEVELVOLUME | 40  | 0          | 0       | 0-3     |
-| -1374832904 |            VOLUME_FORCE | 26  | 0          | 0, 1, 5 | 0, 1    |
+| -1374832904 |            VOLUME_FORCE | 26  | 0          | 0       | 0, 1    |
 | -1271777057 |          CONVEYERVOLUME | 6   | 0          | 0       | 2       |
-|  -899845389 |    VOLUME_CARRYINANDOUT | 1   | 0          | 0       | 0       |
-|  -765585319 |                  PUZZLE | 7   | 0          | 0       | 9       |
-|  -764248191 |         VOLUME_MAINMENU | 4   | 1          | 1       | 0       |
 |  -705325263 |              LIFTVOLUME | 7   | 0          | 0       | 0, 1    |
 |  -690617338 |             CAGEMANAGER | 1   | 0          | 0       | 7       |
 |  -689139344 |            PIPESLIDEVOL | 1   | 0          | 3       | 1       |
 |  -613519528 |           CVOLRTCEOL_L1 | 2   | 0          | 0       | 0       |
 |  -498831880 |             DEATHVOLUME | 43  | 0          | 0       | 0       |
 |  -389600045 |   KEYFRAMEDANIMATIONVOL | 3   | 0          | 1, 2    | 1       |
-|  -154351947 |       VOLUME_CHECKPOINT | 57  | 0, 1       | 0       | 2       |
-|  -139769682 |           VOLUME_CANNON | 16  | 0          | 0, 1    | 2       |
+|  -139769682 |           VOLUME_CANNON | 1   | 0          | 0       | 2       |
 |   -91323204 |         ROCKRESETVOLUME | 3   | 0          | 0       | 3       |
 |   -51248354 |       WORMCAMERAMANAGER | 1   | 0          | 0       | 3       |
-
-\* Based on observed values in ROTFD and Jimmy Neutron.
