@@ -33,7 +33,7 @@ struct Lod {
     float unk18[2];
     uint16_t unk19; // Either 0 or 128
     uint32_t num_skins; // Always 1
-    int32_t skin_ids[num_skins]; // SKIN ids
+    int32_t skin_ids[num_skins]; // SKIN or MESH ids
     uint32_t num_anims;
     LodAnimEntry anims[num_anims];
     // if Lod.transform.subtype == 2:
