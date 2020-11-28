@@ -13,7 +13,7 @@ Essentially, the first four bytes are the size of the file, and the rest of the 
 
 ## PYC files
 
-Some TXT files have the extension ".PYC". These are compiled Python scripts, although a method of decompiling them is not yet known.
+The Python scripts in the game are written in Python 2.2. Scripts can be decompiled using uncompyle6.
 
 ## TRS files
 
