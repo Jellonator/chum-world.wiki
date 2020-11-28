@@ -5,7 +5,7 @@ This page is under development
 # Format
 
 ```C
-struct Surface {
+struct SurfaceObject {
     float unknown[4];
     float transform[16]; // 4x4 matrix
     char junk[16];
