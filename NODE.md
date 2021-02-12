@@ -20,10 +20,11 @@ struct Node {
     Quaternion local_rotation;
     Vector3 local_scale;
     char junk2[4];
-    float unk1[2];
-    uint32_t unk2[8];
-    float unk3[4];
-    uint16_t unk4[2];
+    float unk1[2]; // Somehow related to sound, maybe distance attenuation? Always (0, 0) on nodes with no sound data
+    uint32_t unk2_1[4]; // Graphics chunk index?
+    uint32_t unk2_2[4]; // Collision chunk index?
+    float unk3[4]; // Always (0, 0, 0, 1)
+    uint16_t unk4[2]; // some kind of flag value?
     Mat4x4 global_transform;
     Mat4x4 global_transform_inverse;
 }
