@@ -2,7 +2,7 @@ A lot of data within the Node structure is dependent on the `resource_id`.
 
 ```C
 struct Node {
-    int32_t parent_node_id;
+    int32_t parent_node_id; // 0 for root node
     int32_t unknown_node_ids[3];
     int32_t resource_id; // Depends on what this node is for; lighting nodes tend to use LIGHT files, particle nodes tend to use PARTICLE files, etc.
     int32_t datatype_id; // Data type (see table below)
