@@ -62,3 +62,5 @@ struct Curve {
     uint16_t p2_t;
 };
 ```
+
+Each element is an index into `SurfaceObject.vertices`.
