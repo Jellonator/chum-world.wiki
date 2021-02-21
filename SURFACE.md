@@ -50,6 +50,16 @@ struct Surface {
 };
 ```
 
+Each value in `Surface.curve_indices` is an index into `SurfaceObject.curves`.
+
+### Curve Order
+
+Assume that we have generated an array `Curve curves[4]` from `Surface.curve_indices`.
+
+The `Surface.curve_order` value determines the direction of each curve. When `curve_order` is 0, then the curves will have a default order. In the default order, `curve[0].p2 == curve[1].p1`, `curve[1].p2 == curve[2].p1`, `curve[2].p2 == curve[3].p1`, and `curve[3].p2 == curve[0].p1`. These curves will form a square-ish shape from which the surface will be generated.
+
+When `Surface.curve_order` is not 0, then certain curves will be reversed. This is so that multiple surfaces can share the same curves regardless of orientation. When a curve is reversed, then `Curve.p1` and `Curve.p2` will be swapped, and `Curve.p1_t` and `Curve.p2_t` will be swapped. `Surface.curve_order` is actually a flag value with the format `0bABCD0`. When A is set, `curve[0]` will be reversed; when B is set, `curve[1]` will be reversed, etc.
+
 ## Curve structure
 
 This is a degree 3 Bézier curve.
