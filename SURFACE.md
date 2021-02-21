@@ -6,11 +6,7 @@ This page is under development
 
 ```C
 struct SurfaceObject {
-    float unknown[4];
-    float transform[16]; // 4x4 matrix
-    char junk[16];
-    uint16_t unknown2;
-    uint16_t unknown3;
+    TransformationHeader transform;
     uint32_t num_vertices;
     Vector3 vertices[num_vertices];
     uint32_t num_unk0;
