@@ -44,7 +44,7 @@ struct Surface {
     uint16_t normal_indices[4];
     uint16_t curve_indices[4];
     uint32_t curve_order; // Curve order
-    char unknown3[32];
+    char unknown3[32]; // pretty sure this is junk
     uint32_t index_n6; // Index into unk6
     int32_t materialanim_id; // ID of a MATERIALANIM
 };
