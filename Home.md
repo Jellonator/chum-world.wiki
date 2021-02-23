@@ -12,7 +12,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 |--------------------------------|------------|-------|
 | ANIMATION                      |   Unsolved | Mesh/skin animations |
 | [BITMAP](./BITMAP)             |  Solvedish | Textures/bitmap data |
-| CAMERA                         |   Unsolved | Unknown but most likely related to cameras |
+| [CAMERA](CAMERA)               |  Solvedish | Camera node, related to cutscenes |
 | CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
 | [COLLISIONVOL](./COLLISIONVOL) | Structured | Invisible, rectangular triggers, e.g. warps to other levels or checkpoints. |
 | [GAMEOBJ](./GAMEOBJ)           |     Solved | List of NODE-based prefabs. |
