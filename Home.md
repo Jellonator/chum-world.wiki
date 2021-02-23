@@ -16,7 +16,7 @@ Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/
 | CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
 | [COLLISIONVOL](./COLLISIONVOL) | Structured | Invisible, rectangular triggers, e.g. warps to other levels or checkpoints. |
 | [GAMEOBJ](./GAMEOBJ)           |     Solved | List of NODE-based prefabs. |
-| HFOG                           |   Unsolved | Unknown, but most likely related to fog |
+| [HFOG](./HFOG)                 | Structured | Seems to apply fog effects to child nodes. |
 | [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
 | [LOD](./LOD)                   | Structured | Unknown, but most likely means "Level of Detail" |
 | [MATERIAL](./MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
