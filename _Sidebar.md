@@ -1,5 +1,6 @@
 [Homepage](Home)  
 [Archive Format](TotemTech-Archive)  
+[SGC Format](SGC-Format)
 [Junk Data](Junk-data)  
 ### File types
 ANIMATION  
