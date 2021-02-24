@@ -8,6 +8,8 @@ struct SGC {
 }
 ```
 
+SGC files are organized in alphabetical order.
+
 Actual sound data is stored in Nintendo's DSP ADPCM format (on Gamecube).
 
 ```C
