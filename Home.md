@@ -14,41 +14,41 @@ https://github.com/Jellonator/chum-world/wiki/SGC-Format
 
 |                           type |     status | usage |
 |--------------------------------|------------|-------|
-| ANIMATION                      |   Unsolved | Mesh/skin animations |
-| [BITMAP](./BITMAP)             |  Solvedish | Textures/bitmap data |
-| [CAMERA](CAMERA)               |  Solvedish | Camera node, related to cutscenes |
-| CAMERAZONE                     |   Unsolved | Unknown but most likely related to cameras |
-| [COLLISIONVOL](./COLLISIONVOL) | Structured | Invisible, rectangular triggers, e.g. warps to other levels or checkpoints. |
-| [GAMEOBJ](./GAMEOBJ)           |     Solved | List of NODE-based prefabs. |
-| [HFOG](./HFOG)                 | Structured | Seems to apply fog effects to child nodes. |
-| [LIGHT](./LIGHT)               | Structured | Directional lights, such as a sun |
-| [LOD](./LOD)                   | Structured | Unknown, but most likely means "Level of Detail" |
-| [MATERIAL](./MATERIAL)         | Structured | Used to apply materials to meshes or surfaces. |
-| [MATERIALANIM](./MATERIALANIM) | Structured | Contains information about animated materials. This allows for texture animations, such as flowing water. |
-| [MATERIALOBJ](./MATERIALOBJ)   |     Solved | A list of MATERIALANIM references. |
-| [MESH](./MESH)                 |     Solved | 3D mesh data |
-| [NODE](./NODE)                 | Structured | Node data, arranges game objects as some kind of node tree |
-| [OCCLUDER](./OCCLUDER)         |    Partial | May be related to ambient occlusion or occlusion culling |
-| [OMNI](./OMNI)                 | Structured | light that emits in all directions |
-| PARTICLES                      |   Unsolved | Particle emitter data |
-| [ROTSHAPE](./ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
-| RTC                            |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
-| [SKIN](./SKIN)                 |   Readable | Stores skinning formation about models (vertex groups) |
-| [SOUND](./SOUND)               |  Solvedish | Sound effect data |
-| [SPLINE](./SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
-| [SURFACE](./SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
-| [TXT](./TXT)                   |     Solved | Text files, translation data, and compiled Python scripts. |
-| [USERDEFINE](./USERDEFINE)     |     Solved | Custom tags applied to NODE files. |
-| [WARP](./WARP)                 |     Solved | Skybox |
-| [WORLD](./WORLD)               |    Partial | World data, contains the layout of all of the entities. |
+| ANIMATION                      |      Unsolved | Mesh/skin animations |
+| [BITMAP](./BITMAP)             | **Solvedish** | Textures/bitmap data |
+| [CAMERA](CAMERA)               | **Solvedish** | Camera node, related to cutscenes |
+| CAMERAZONE                     |      Unsolved | Unknown but most likely related to cameras |
+| [COLLISIONVOL](./COLLISIONVOL) |  *Structured* | Invisible, rectangular triggers, e.g. warps to other levels or checkpoints. |
+| [GAMEOBJ](./GAMEOBJ)           |    **Solved** | List of NODE-based prefabs. |
+| [HFOG](./HFOG)                 |  *Structured* | Seems to apply fog effects to child nodes. |
+| [LIGHT](./LIGHT)               |  *Structured* | Directional lights, such as a sun |
+| [LOD](./LOD)                   |  *Structured* | Unknown, but most likely means "Level of Detail" |
+| [MATERIAL](./MATERIAL)         |  *Structured* | Used to apply materials to meshes or surfaces. |
+| [MATERIALANIM](./MATERIALANIM) |  *Structured* | Animated materials. |
+| [MATERIALOBJ](./MATERIALOBJ)   |    **Solved** | A list of MATERIALANIM references. |
+| [MESH](./MESH)                 |    **Solved** | 3D mesh data |
+| [NODE](./NODE)                 |  *Structured* | Node data, arranges game objects as some kind of node tree |
+| [OCCLUDER](./OCCLUDER)         |       Partial | May be related to ambient occlusion or occlusion culling |
+| [OMNI](./OMNI)                 |  *Structured* | light that emits in all directions |
+| PARTICLES                      |      Unsolved | Particle emitter data |
+| [ROTSHAPE](./ROTSHAPE)         | **Solvedish** | Rotating shapes that face the camera. |
+| RTC                            |      Unsolved | Probably related to cutscenes (Real Time Custscene?) |
+| [SKIN](./SKIN)                 |    *Readable* | Stores skinning formation about models (vertex groups) |
+| [SOUND](./SOUND)               | **Solvedish** | Sound effect data |
+| [SPLINE](./SPLINE)             | **Solvedish** | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
+| [SURFACE](./SURFACE)           |    *Readable* | 3D Surface files, used for level geometry and collision shapes. |
+| [TXT](./TXT)                   |    **Solved** | Text files, translation data, and compiled Python scripts. |
+| [USERDEFINE](./USERDEFINE)     |    **Solved** | Custom tags applied to NODE files. |
+| [WARP](./WARP)                 |    **Solved** | Skybox |
+| [WORLD](./WORLD)               |       Partial | World data, contains the layout of all of the entities. |
 
 Solve status:
  * Unsolved - Format is almost entirely unknown.
  * Partial - Part of the structure of known, but not all of it.
- * Structured - The structure of the format is known, but the purpose of certain values are still unknown.
- * Readable - The format is known well enough to extract the data from the game.
- * Solved - Format is known to the point where data can be read from and written to the game, allowing for modifications of that file type.
- * Solvedish - Solved, but there's a couple unknown values which have safe defaults.
+ * *Structured* - The structure of the format is known, but the purpose of certain values are still unknown.
+ * *Readable* - The format is known well enough to extract the data from the game.
+ * **Solved** - Format is known to the point where data can be read from and written to the game, allowing for modifications of that file type.
+ * **Solvedish** - Solved, but there's a couple unknown values which have safe defaults.
 
 Note that the solve statuses only apply to the Nintendo Gamecube build of the game. The PS2 build is much less well known, although many of the structures are very similar. Keep in mind the PS2 is little-endian while the Gamecube is big-endian.
 
