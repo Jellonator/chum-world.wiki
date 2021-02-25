@@ -34,7 +34,7 @@ https://github.com/Jellonator/chum-world/wiki/SGC-Format
 | [ROTSHAPE](./ROTSHAPE)         |  Solvedish | Rotating shapes that face the camera. |
 | RTC                            |   Unsolved | Probably related to cutscenes (Real Time Custscene?) |
 | [SKIN](./SKIN)                 |   Readable | Stores skinning formation about models (vertex groups) |
-| [SOUND](./SOUND)               |   Readable | Sound effect data |
+| [SOUND](./SOUND)               |  Solvedish | Sound effect data |
 | [SPLINE](./SPLINE)             |  Solvedish | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
 | [SURFACE](./SURFACE)           |   Readable | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](./TXT)                   |     Solved | Text files, translation data, and compiled Python scripts. |
