@@ -18,9 +18,9 @@ uint32_t unknown4; // Equals 1.3653 * sample_rate
 uint32_t unknown5; // Always 0
 uint32_t unknown6; // Always 0
 uint16_t unknown7; // Always 0
-uint16_t coef[16]; // ADPCM coefficients
+int16_t coef[16]; // ADPCM coefficients
 uint16_t unknown8; // Always 0
-uint16_t first_header; // Equivalent to the first ADPCM frame header
+int16_t first_header; // Equivalent to the first ADPCM frame header
 uint16_t unknown9; // Always 0
 uint32_t unknown10; // Unknown value between 0 and 255 
 uint32_t unknown11; // Unknown
