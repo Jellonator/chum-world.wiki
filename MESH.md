@@ -125,7 +125,7 @@ for (uint32_t i = 0; i < num_strips; ++i) {
         // The order that the vertices will be built will depend on the tri_order of the strip
         uint32_t index0 = j;
         uint32_t index1, index2;
-        if (index % 0 == 0) {
+        if (j % 2 == 0) {
             index1 = 3 - triorder + j;
             index2 = triorder + j;
         } else {
