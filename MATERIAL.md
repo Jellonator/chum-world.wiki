@@ -24,3 +24,11 @@ struct Material {
     int32_t reflection_texture_id; // The id of the BITMAP file for the reflection texture. May be 0 to represent no texture.
 };
 ```
+
+## Render flags
+
+Bit 0: if set, material is not rendered.  
+Bit 3: Blend based on color of texture.  
+Bit 5: Blend based on alpha of texture.  
+
+Rest of bits are unknown.
