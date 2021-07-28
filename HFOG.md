@@ -7,7 +7,7 @@ struct HFog {
     Vector3 translation; // Translation?
     Vector3 scale; // Scale?
     Quat rotation; // Rotation?
-    Mat4x4 unk5; // Some kind of transform, based on `scale`, `translation`, and `rotation`
-    Mat4x4 unk6; // NOT an inverse of unk5, no idea what it's based on
+    Mat4x4 local_transform; // Based on `scale`, `translation`, and `rotation`
+    Mat4x4 global_transform; // The transform of this HFOG's node multiplied by local_transform.
 }
 ```
