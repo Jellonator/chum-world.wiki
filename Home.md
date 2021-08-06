@@ -30,7 +30,7 @@ https://github.com/Jellonator/chum-world/wiki/SGC-Format
 | [NODE](./NODE)                 |  *Structured* | Node data, arranges game objects as some kind of node tree |
 | [OCCLUDER](./OCCLUDER)         |       Partial | May be related to ambient occlusion or occlusion culling |
 | [OMNI](./OMNI)                 |  *Structured* | light that emits in all directions |
-| PARTICLES                      |      Unsolved | Particle emitter data |
+| [PARTICLES](./PARTICLES)       |  *Structured* | Particle emitter data |
 | [ROTSHAPE](./ROTSHAPE)         | **Solvedish** | Rotating shapes that face the camera. |
 | RTC                            |      Unsolved | Probably related to cutscenes (Real Time Custscene?) |
 | [SKIN](./SKIN)                 |    *Readable* | Stores skinning formation about models (vertex groups) |
