@@ -1,4 +1,4 @@
-# BITMAP/"TGA"
+# BITMAP
 
 The BITMAP files contain texture information.
 
@@ -9,16 +9,41 @@ The names of the files in the archives are based on their original file name, an
 The bitmap image starts with an 18 byte header. The header has the following format:
 
 ```C
-struct BitmapHeader {
-    uint32_t width; // width of the image
-    uint32_t height; // height of the image
-    uint32_t buffer_size; // if 0, buffer size is width * height. No files use any value other than 0.
-    uint8_t data_format; // Data formats
-    uint8_t flags; // Unsure, probably related to texture wrapping and mipmaps (usually either 0, 1, 2, or 7)
-    uint8_t palette_format; // Palette format (Only used for certain data formats)
-    uint8_t opacity_level; // Determines what kind of opacity this texture will need. 0 = fully opaque, 1 = sharp transparency (always either 'on' or 'off'), 2 = gradual transparency (fading; e.g. for certain particles or decals)
-    uint8_t unknown; // Always 0
-    uint8_t filter; // Unsure, but most likely related to texture filtering (usually either 1, 4, or 5)
+struct Bitmap {
+    // width of the image
+    uint32_t width;
+    // height of the image
+    uint32_t height;
+    // If 0, the buffer size is width * height * (bytes per pixel).
+    // No files in rotfd or jimmy use any value other than 0.
+    uint32_t buffer_size;
+    // Image format
+    uint8_t data_format;
+    // Unsure, probably related to texture wrapping and mipmaps (usually either 0, 1, 2, or 7)
+    uint8_t flags;
+    // Palette format (Only used for certain data formats)
+    uint8_t palette_format;
+    // Determines what kind of opacity this texture will need.
+    // 0 = fully opaque
+    // 1 = sharp transparency (always either 'on' or 'off'),
+    // 2 = gradual transparency (fading; e.g. for certain particles or decals)
+    uint8_t opacity_level;
+    // Mipmap level, 0 = no mipmaps
+    uint8_t mip_level;
+    // Unsure, but most likely related to texture filtering (usually either 1, 4, or 5)
+    uint8_t filter;
+    // Actual Bitmap data, depends on data_format, width, and height
+    BitmapData data;
+    // Palette data, depends on data_format
+    char palette[];
+    // Mipmaps, depends on data_format, width, and height.
+    // each mipmap has half the width and height of the previous mipmap.
+    BitmapData data[mip_level];
+    // unknown value.
+    // Always 0.
+    uint32_t unk;
+    // if unk != 0:
+    bool unk2;
 };
 ```
 
@@ -30,8 +55,10 @@ There are several known formats for textures, based on the `data_format` value d
 |-------:|---------------:|--------------|--------------|
 | 1  | 4bpp  | 8x8 pixels per block | C4 (4 bit palette index; 16 colors) |
 | 2  | 8bpp  | 8x4 pixels per block | C8 (8 bit palette index; 256 colors) |
+| 7  | 16bpp | - | unknown |
 | 8  | 16bpp | 4x4 pixels per block | RGB565 (5 bits red, 6 bits green, 5 bits blue) |
 | 10 | 16bpp | 4x4 pixels per block | RGB5A3 (more on this later) |
+| 11 | 16pbb | - | unknown |
 | 12 | 32bpp | 4x4 pixels per block | RGBA8888 (8 bits for all channels, has alpha channel) |
 | 13 | 24bpp | linear               | RGB8888 (8 bits for all channels, no alpha channel) |
 
@@ -50,11 +77,8 @@ Note that palette format 3 is not well understood since only one texture with th
 ### Bitmap 1 format
 
 ```C
-struct Bitmap {
-    BitmapHeader header; // header
-    uint8_t data[header.width * header.height / 2]; // pixel data
-    char palette[64]; // color palette
-    char zero[4]; // Always 0
+struct BitmapData {
+    uint8_t data[width * height / 2]; // pixel data
 }
 ```
 
@@ -65,11 +89,8 @@ Notice that the palette is always 64 bytes. This is enough for 16 RGBA8888 color
 ### Bitmap 2 format
 
 ```C
-struct Bitmap {
-    BitmapHeader header; // header
-    uint8_t data[header.width * header.height]; // pixel data
-    char palette[1024]; // color palette
-    char zero[4]; // Always 0
+struct BitmapData {
+    uint8_t data[width * height]; // pixel data
 }
 ```
 
@@ -81,9 +102,7 @@ Notice that the palette is always 1024 bytes. This is enough for 256 RGBA8888 co
 
 ```C
 struct Bitmap {
-    BitmapHeader header; // header
-    uint16_t data[header.width * header.height]; // pixel data
-    char zero[4]; // Always 0
+    uint16_t data[width * height]; // pixel data
 }
 ```
 
@@ -93,9 +112,7 @@ Each value in `data` is 16 bits and refers to a single pixel.
 
 ```C
 struct Bitmap {
-    BitmapHeader header; // header
-    char data[header.width * header.height * 4]; // pixel data
-    char zero[4]; // Always 0
+    char data[width * height * 4]; // pixel data
 }
 ```
 
@@ -114,9 +131,7 @@ where A0,R0,G0,B0 are the ARGB components of the firsts pixel.
 
 ```C
 struct Bitmap {
-    BitmapHeader header; // header
-    uint8_t data[3][header.width * header.height]; // pixel data
-    char zero[4]; // Always 0
+    uint8_t data[3][width * height]; // pixel data
 }
 ```
 
