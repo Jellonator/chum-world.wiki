@@ -12,7 +12,7 @@ The bitmap image starts with an 18 byte header. The header has the following for
 struct BitmapHeader {
     uint32_t width; // width of the image
     uint32_t height; // height of the image
-    char unused[4]; // Always 0
+    uint32_t buffer_size; // if 0, buffer size is width * height. No files use any value other than 0.
     uint8_t data_format; // Data formats
     uint8_t flags; // Unsure, probably related to texture wrapping and mipmaps (usually either 0, 1, 2, or 7)
     uint8_t palette_format; // Palette format (Only used for certain data formats)
