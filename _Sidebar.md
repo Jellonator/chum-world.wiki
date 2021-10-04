@@ -1,5 +1,5 @@
 [Homepage](Home)  
-[Archive Format](TotemTech-Archive)  
+[Archive Format(BigFile)](BigFile)     
 [SGC Format](SGC-Format)  
 [Junk Data](Junk-data)  
 ### File types
