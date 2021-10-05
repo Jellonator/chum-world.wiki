@@ -68,10 +68,19 @@ struct KeyFramerVec3fComp {
     uint32_t num_frames;
     struct KeyVec3fComp {
         uint16_t frame;
-        uint16_t unk[9];
+        uint16_t pos[3];
+        uint16_t handle_left[3];
+        uint16_t handle_right[3];
     }
     KeyVec3fComp frames[num_frames];
 }
+```
+
+To convert a point in `KeyVec3fComp` to a `Vector3`, just convert each component to a `float` and multiply by `0.001`.
+For example:
+```C
+KeyVec3fComp v;
+Vector3 pos = Vector3(v.pos[0], v.pos[1], v.pos[2]) * 0.001;
 ```
 
 ```C
