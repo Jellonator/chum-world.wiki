@@ -3,7 +3,7 @@
 [SGC Format](SGC-Format)  
 [Junk Data](Junk-data)  
 ### File types
-ANIMATION  
+[ANIMATION](ANIMATION)  
 [BITMAP](BITMAP)  
 [CAMERA](CAMERA)  
 CAMERAZONE  
