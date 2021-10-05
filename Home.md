@@ -14,7 +14,7 @@ https://github.com/Jellonator/chum-world/wiki/SGC-Format
 
 |                           type |     status | usage |
 |--------------------------------|------------|-------|
-| ANIMATION                      |      Unsolved | Mesh/skin animations |
+| [ANIMATION](./ANIMATION)       |      Unsolved | Mesh/skin animations |
 | [BITMAP](./BITMAP)             | **Solvedish** | Textures/bitmap data |
 | [CAMERA](CAMERA)               | **Solvedish** | Camera node, related to cutscenes |
 | CAMERAZONE                     |      Unsolved | Unknown but most likely related to cameras |
