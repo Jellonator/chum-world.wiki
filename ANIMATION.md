@@ -106,7 +106,7 @@ struct KeyFramerRot {
 
 Converting to a quaternion
 
-```C
+```cpp
 float convertQuatComponent(int16_t value) {
     // keep only 12 bits of `value`, that way it stays close to the range [-1, 1]
     return (float)(val & 0x0FFF) * 0.0005;
@@ -124,7 +124,7 @@ Quatf convertQuat(KeyRot key) {
 
 Interpolating Quaternions is fairly straightforward, and any old `slerp` function should work fine. However, the game also includes precomputed omega/sinom values for the slerp function, for a small performance boost. For completion's sake, here is (roughly) how the game interpolates quaternions:
 
-```
+```cpp
 Quatf interp(KeyRot from, KeyRot to, float t) {
   if (from.omega == 0.0) {
     return convertQuat(from);
