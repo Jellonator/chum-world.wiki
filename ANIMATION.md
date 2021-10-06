@@ -49,6 +49,8 @@ struct AnimationMaterial {
 }
 ```
 
+## KeyframerFloat
+
 ```C
 struct KeyFramerFloat {
     uint16_t interp;
@@ -62,15 +64,17 @@ struct KeyFramerFloat {
 }
 ```
 
+## KeyframerVec3fComp
+
 ```C
 struct KeyFramerVec3fComp {
     uint16_t interp;
     uint32_t num_frames;
     struct KeyVec3fComp {
         uint16_t frame;
-        uint16_t pos[3];
-        uint16_t handle_left[3];
-        uint16_t handle_right[3];
+        int16_t pos[3];
+        int16_t handle_left[3];
+        int16_t handle_right[3];
     }
     KeyVec3fComp frames[num_frames];
 }
@@ -83,17 +87,63 @@ KeyVec3fComp v;
 Vector3 pos = Vector3(v.pos[0], v.pos[1], v.pos[2]) * 0.001;
 ```
 
+## KeyframerRot
+
 ```C
 struct KeyFramerRot {
     uint16_t interp;
     uint32_t num_frames;
     struct KeyRot {
-        uint16_t frame;
-        uint16_t unk[9];
+        int16_t frame;
+        int16_t quat[4];
+        iint16_t junk;
+        float omega;
+        float sinom;
     }
     KeyRot frames[num_frames];
 }
 ```
+
+Converting to a quaternion
+
+```C
+float convertQuatComponent(int16_t value) {
+    // keep only 12 bits of `value`, that way it stays close to the range [-1, 1]
+    return (float)(val & 0x0FFF) * 0.0005;
+}
+
+Quatf convertQuat(KeyRot key) {
+    return Quatf (
+        convertQuatComponent(key.quat[0]),
+        convertQuatComponent(key.quat[1]),
+        convertQuatComponent(key.quat[2]),
+        convertQuatComponent(key.quat[3]),
+    );
+}
+```
+
+Interpolating Quaternions is fairly straightforward, and any old `slerp` function should work fine. However, the game also includes precomputed omega/sinom values for the slerp function, for a small performance boost. For completion's sake, here is (roughly) how the game interpolates quaternions:
+
+```
+Quatf interp(KeyRot from, KeyRot to, float t) {
+  if (from.omega == 0.0) {
+    return convertQuat(from);
+  }
+  else {
+    Quat fromq = convertQuat(from);
+    Quat toq = convertQuat(to);
+    if (from.omega > 2 * PI) {
+      from.omega = from.omega - 2 * PI;
+      toq = -toq;
+    }
+    float t1 = sin(t * from.omega);
+    float t2 = sin((1.0 - t) * from.omega);
+    return from.sinom * (from1 * t1 + toq * t2);
+  }
+}
+```
+
+## KeyframerMessage
 
 ```C
 struct KeyFramerMessage {
