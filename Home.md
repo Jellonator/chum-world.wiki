@@ -4,7 +4,7 @@ This is mostly just a documentation of all of the known structures and their con
 
 ## Archive format
 
-Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/chum-world/wiki/TotemTech-Archive
+Format for the NGC/DGC or NPS/DPS archive format: https://github.com/Jellonator/chum-world/wiki/BigFile
 
 ## Cutscene voice line format
 
