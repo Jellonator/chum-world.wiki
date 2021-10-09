@@ -159,7 +159,9 @@ struct KeyFramerMessage {
     }
     struct KeyMessage {
         uint16_t frame;
-        uint16_t unk[9];
+        uint16_t junk;
+        uint32_t num_messages;
+        Message messages[num_messages];
     }
     KeyMessage frames[num_frames];
 }
