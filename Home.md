@@ -26,21 +26,24 @@ https://github.com/Jellonator/chum-world/wiki/SGC-Format
 | [MATERIAL](./MATERIAL)         |  *Structured* | Used to apply materials to meshes or surfaces. |
 | [MATERIALANIM](./MATERIALANIM) |  *Structured* | Animated materials. |
 | [MATERIALOBJ](./MATERIALOBJ)   |    **Solved** | A list of MATERIALANIM references. |
-| [MESH](./MESH)                 |    **Solved** | 3D mesh data |
-| [NODE](./NODE)                 |  *Structured* | Node data, arranges game objects as some kind of node tree |
+| [MESH](./MESH)*                |    **Solved** | 3D mesh data |
+| [NODE](./NODE)*                |  *Structured* | Node data, arranges game objects as some kind of node tree |
 | [OCCLUDER](./OCCLUDER)         |       Partial | May be related to ambient occlusion or occlusion culling |
 | [OMNI](./OMNI)                 |  *Structured* | light that emits in all directions |
 | [PARTICLES](./PARTICLES)       |  *Structured* | Particle emitter data |
-| [ROTSHAPE](./ROTSHAPE)         | **Solvedish** | Rotating shapes that face the camera. |
-| RTC                            |      Unsolved | Probably related to cutscenes (Real Time Custscene?) |
-| [SKIN](./SKIN)                 |    *Readable* | Stores skinning formation about models (vertex groups) |
-| [SOUND](./SOUND)               | **Solvedish** | Sound effect data |
+| [ROTSHAPE](./ROTSHAPE)*        | **Solvedish** | Rotating shapes that face the camera. |
+| RTC                            |      Unsolved | Realtime cinematic |
+| SKEL*                          |      Unsolved | Does not appear to actually exist in game files, only ever referenced. |
+| [SKIN](./SKIN)*                |    *Readable* | Stores skinning formation about models (vertex groups) |
+| [SOUND](./SOUND)*              | **Solvedish** | Sound effect data |
 | [SPLINE](./SPLINE)             | **Solvedish** | Used for 3D paths (e.g. Jellyfish or the Squidward race) |
-| [SURFACE](./SURFACE)           |    *Readable* | 3D Surface files, used for level geometry and collision shapes. |
+| [SURFACE](./SURFACE)*          |    *Readable* | 3D Surface files, used for level geometry and collision shapes. |
 | [TXT](./TXT)                   |    **Solved** | Text files, translation data, and compiled Python scripts. |
 | [USERDEFINE](./USERDEFINE)     |    **Solved** | Custom tags applied to NODE files. |
-| [WARP](./WARP)                 |    **Solved** | Skybox |
+| [WARP](./WARP)*                |    **Solved** | Skybox |
 | [WORLD](./WORLD)               |       Partial | World data, contains the layout of all of the entities. |
+
+\*These file types have separate classes which handle loading in the PS2 release of the game, meaning they have significantly different structures than their Gamecube counterparts.
 
 Solve status:
  * Unsolved - Format is almost entirely unknown.
