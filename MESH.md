@@ -4,10 +4,10 @@ MESH files contain 3D model data. MESH files on all platforms contain vertex coo
 
 This file format typically ends in ".TMESH".
 
-## The TMesh format
+## The Mesh_Z format
 
 ```C
-struct TMesh {
+struct Mesh_Z {
     TransformationHeader transform;
     uint32_t num_vertices; // Number of vertices
     Vector3 vertices[num_vertices]; // Vertex data
@@ -149,5 +149,23 @@ for (uint32_t i = 0; i < num_strips; ++i) {
             normals[data->elements[index2].normal_id],
         };
     }
+}
+```
+
+## PS2 format
+
+```C
+struct MeshPs2_Z {
+    Mesh_Z super;
+    uint32_t num_submeshes;
+    SubMeshPs2_Z submeshes[num_submeshes];
+}
+```
+
+```C
+struct SubMeshPs2_Z {
+    uint8_t material_index; // index into super.materials
+    uint32_t num_values;
+    float unk[4][num_values];
 }
 ```
