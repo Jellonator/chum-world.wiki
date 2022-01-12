@@ -30,9 +30,10 @@ struct Mesh_Z {
     MeshCuboid cuboid_shapes[num_cuboid_shapes]; // Unknown data; each element is 80 bytes
     uint32_t num_cylinder_shapes;
     MeshCylinder cylinder_shapes[num_cylinder_shapes]; // Unknown data; each element is 36 bytes
-    uint32_t unk_footer4_num; // Always 0 (until proven otherwise); might be another shape type?
-    uint32_t strip_order_num;
-    uint32_t strip_order[strip_order_num]; // Order of triangle strips; unsure of purpose
+    // Possibly GCN only?
+    // uint32_t unk_footer4_num; // Always 0 (until proven otherwise); might be another shape type?
+    // uint32_t strip_order_num;
+    // uint32_t strip_order[strip_order_num]; // Order of triangle strips; unsure of purpose
 }
 ```
 
